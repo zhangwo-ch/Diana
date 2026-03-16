@@ -1,0 +1,10 @@
+﻿using BaseLib.Abstracts;
+using BaseLib.Extensions;
+
+namespace Diana.Powers;
+
+public abstract class DianaPower: CustomPowerModel
+{
+    public override string CustomPackedIconPath => "res://images/diana/powers/" + Id.Entry.RemovePrefix().ToLowerInvariant() + ".png";
+    public override string CustomBigIconPath => "res://images/diana/powers/big/" + Id.Entry.RemovePrefix().ToLowerInvariant() + ".png";
+}

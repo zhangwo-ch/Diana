@@ -1,0 +1,19 @@
+﻿
+/// <summary>
+/// Example buff power. Powers are applied to creatures and persist until removed.
+///
+/// PowerType: Buff or Debuff (affects UI color)
+/// StackType:
+///   - Counter: stacks add/subtract amount (Strength, Dexterity)
+///   - Single: only one instance allowed (stances)
+///   - None: no stacking behavior
+///
+/// Common hooks:
+///   - AfterApplied() / AfterRemoved() - setup/cleanup
+///   - ModifyDamageMultiplicative() - multiply outgoing/incoming damage
+///   - ModifyDamageAdditive() - add/subtract flat damage
+///   - ModifyBlockAdditive() / ModifyBlockMultiplicative() - modify block gained
+///   - AfterPlayerTurnStart() / AfterPlayerTurnEnd()
+///   - AfterCardPlayed()
+///   - AfterAttacked() / AfterDamaged()
+/// </summary>

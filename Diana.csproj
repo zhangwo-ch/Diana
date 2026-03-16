@@ -1,0 +1,125 @@
+﻿<Project Sdk="Godot.NET.Sdk/4.5.1">
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>true</ImplicitUsings>
+        <LangVersion>12.0</LangVersion>
+        <Nullable>enable</Nullable> <!--Makes code analysis regarding null values stricter.-->
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <DefaultItemExcludes>packages\**</DefaultItemExcludes>
+        <!-- 改成你的杀戮尖塔2目录 -->
+        <Sts2Dir>D:\Steam\steamapps\common\Slay the Spire 2</Sts2Dir>
+        <Sts2DataDir>$(Sts2Dir)\data_sts2_windows_x86_64</Sts2DataDir>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="0Harmony">
+            <HintPath>$(Sts2DataDir)/0Harmony.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="sts2">
+            <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
+            <Publicize>False</Publicize> <!--Allows private/protected field references but may cause errors.-->
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="BaseLib">
+            <HintPath>$(Sts2Dir)\mods\BaseLib.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+<!--        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="*"/>-->
+<!--        <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="*"/>-->
+        <AdditionalFiles Include="Diana\localization\**\*.json"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Remove="Diana\**"/>
+        <Compile Remove="materials\**"/>
+        <Compile Remove="shaders\**"/>
+        <EmbeddedResource Remove="Diana\**"/>
+        <EmbeddedResource Remove="materials\**"/>
+        <EmbeddedResource Remove="shaders\**"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include=".gitignore" />
+        <None Include="mod_manifest.json" />
+        <None Include="project.godot" />
+        <None Include="Diana\**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Include="Diana.json" />
+      <Content Include="images\atlases\ui_atlas.sprites\card\energy_diana.png" />
+      <Content Include="images\atlases\ui_atlas.sprites\card\energy_diana.tres" />
+      <Content Include="images\cards\diana-basic_attack.png" />
+      <Content Include="images\cards\diana-basic_defend.png" />
+      <Content Include="images\cards\diana-goose.png" />
+      <Content Include="images\cards\diana-hand.png" />
+      <Content Include="images\characters\diana\mycharacter_idle.png" />
+      <Content Include="images\diana\character_icon_diana.png" />
+      <Content Include="images\diana\character_icon_diana.png.import" />
+      <Content Include="images\diana\char_select_diana.png" />
+      <Content Include="images\diana\char_select_diana_locked.png" />
+      <Content Include="images\diana\char_select_diana_locked.png.import" />
+      <Content Include="images\diana\map_marker_diana.png" />
+      <Content Include="images\diana\map_marker_diana.png.import" />
+      <Content Include="images\diana\char_select_bg_diana.png" />
+      <Content Include="images\diana\placeholder.png" />
+      <Content Include="images\diana\placeholder.png.import" />
+      <Content Include="images\diana\powers\big\test_power.png" />
+      <Content Include="images\diana\powers\big\test_power.png.import" />
+      <Content Include="images\diana\powers\test_power.png" />
+      <Content Include="images\diana\powers\test_power.png.import" />
+      <Content Include="images\powers\example_buff.png" />
+      <Content Include="images\powers\example_debuff.png" />
+      <Content Include="images\relics\outline\starter_relic.png" />
+      <Content Include="images\relics\starter_relic.png" />
+      <Content Include="images\ui\charSelect\mycharacterPortrait.jpg" />
+      <Content Include="images\ui\charSelect\mycharacterPortrait.png" />
+      <Content Include="images\ui\top_panel\character_icon_diana.png" />
+      <Content Include="images\ui\top_panel\character_icon_diana_outline.png" />
+      <Content Include="Powers\NewFile1.txt" />
+      <Content Include="scenes\creature_visuals\sugar.tscn" />
+      <Content Include="scenes\diana\diana.tscn" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="images\atlases\ui_atlas.sprites\diana\" />
+      <Folder Include="images\diana\cards\" />
+    </ItemGroup>
+
+    <!-- 自动复制 dll 和 json -->
+    <Target Name="Copy Mod" AfterTargets="PostBuildEvent">
+        <Message Text="Copying mod to Slay the Spire 2 mods folder..." Importance="high" />
+        <MakeDir Directories="$(Sts2Dir)\mods\" />
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Sts2Dir)\mods\$(MSBuildProjectName)\" />
+        <Copy SourceFiles="$(MSBuildProjectName).json" DestinationFolder="$(Sts2Dir)/mods/$(MSBuildProjectName)/" />
+    </Target>
+<!--    <Target Name="CopyToModsFolderOnBuild" AfterTargets="PostBuildEvent">-->
+<!--        <Message Text="Copying .dll to mods folder." Importance="high"/>-->
+<!--        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Sts2Path)\mods\"/>-->
+<!--        <Message Text="Copying BaseLib to mods folder." Importance="high"/>-->
+<!--        <ItemGroup>-->
+<!--            <BaseLibFiles Include="packages/alchyr.sts2.baselib/**/lib/**/BaseLib.dll;packages/alchyr.sts2.baselib/**/Content/BaseLib.pck"/>-->
+<!--        </ItemGroup>-->
+<!--        <Copy SourceFiles="@(BaseLibFiles)" DestinationFolder="$(Sts2Path)\mods\"/>-->
+<!--    </Target>-->
+
+    <Target Name="GodotPublish" AfterTargets="Publish" Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'">
+        <Message Text="Exporting Godot .pck to mods folder" Importance="high"/>
+        <Exec Command="&quot;$(GodotPath)&quot; --headless --export-pack &quot;Windows Desktop&quot; &quot;$(Sts2Path)/mods/$(MSBuildProjectName).pck&quot;"
+              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"
+              ContinueOnError="WarnAndContinue"/>
+    </Target>
+
+    <Target Name="GodotPublishSkipped" AfterTargets="Publish" Condition="'$(GodotPath)' == '' or !Exists('$(GodotPath)')">
+        <Message Text="Skipping Godot .pck export because GodotPath is not configured." Importance="high"/>
+    </Target>
+</Project>

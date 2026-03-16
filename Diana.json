@@ -1,0 +1,11 @@
+﻿{
+  "id": "Diana",
+  "name": "嘉然",
+  "author": "AkaCloud",
+  "description": "Modding utility for Slay the Spire 2",
+  "version": "v0.1.3",
+  "has_pck": true,
+  "has_dll": true,
+  "dependencies": ["BaseLib"],
+  "affects_gameplay": false
+}

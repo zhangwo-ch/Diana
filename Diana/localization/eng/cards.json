@@ -1,0 +1,16 @@
+﻿{
+  "DIANA-BASIC_ATTACK.title": "打击",
+  "DIANA-BASIC_ATTACK.description": "Deal {Damage:diff()} damage.",
+  "DIANA-BASIC_DEFEND.title": "防御",
+  "DIANA-BASIC_DEFEND.description": "Gain {Block:diff()} Block",
+  "DIANA-HAND.title": "牵",
+  "DIANA-HAND.description": "召唤 3",
+  "DIANA-GOOSE.title": "Goose",
+  "DIANA-GOOSE.description": "造成 {Damage:diff()} 伤害，获得2层退却 ",
+  "DIANA-BIU1.title": "Biu1",
+  "DIANA-BIU1.description": "造成 {Damage:diff()} 伤害，给予5层着迷，心连心 ",
+  "DIANA-BIU2.title": "Biu2",
+  "DIANA-BIU2.description": "卡组闪耀1，  Gain {Block:diff()} Block,获得1闪耀，心连心",
+  "DIANA-BIU3.title": "Biu3",
+  "DIANA-BIU3.description": "下一张Biu牌额外打出1次，心连心"
+}
