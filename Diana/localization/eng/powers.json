@@ -13,5 +13,17 @@
   "DIANA-KIRA_POWER.description": "闪耀",
   "DIANA-BIU_POWER.title": "BiuPower",
   "DIANA-BIU_POWER.description": "",
-  "DIANA-BIU_POWER.smartDescription": ""
+  "DIANA-BIU_POWER.smartDescription": "",
+  "DIANA-STAGE_POWER.title": "StagePower",
+  "DIANA-STAGE_POWER.description": "",
+  "DIANA-STAGE_POWER.smartDescription": "",
+  "DIANA-CONFIDENCE_POWER.description": "",
+  "DIANA-CONFIDENCE_POWER.smartDescription": "",
+  "DIANA-CONFIDENCE_POWER.title": "ConfidencePower",
+  "DIANA-MUA_POWER.description": "",
+  "DIANA-MUA_POWER.smartDescription": "",
+  "DIANA-MUA_POWER.title": "沉迷",
+  "DIANA-KILL_POWER.description": "",
+  "DIANA-KILL_POWER.smartDescription": "",
+  "DIANA-KILL_POWER.title": "把Ta杀了吗"
 }

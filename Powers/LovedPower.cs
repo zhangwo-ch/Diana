@@ -37,9 +37,12 @@ public class LovedPower :DianaPower
     }
     public override async Task AfterTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
     {
-        LovedPower power = this;
-        if (side != CombatSide.Enemy)
-            return;
-        await PowerCmd.Remove((PowerModel) power);
+        if (!Owner.HasPower<MuaPower>())
+        {
+            LovedPower power = this;
+            if (side != CombatSide.Enemy)
+                return;
+            await PowerCmd.Remove((PowerModel) power);
+        }
     }
 }

@@ -27,7 +27,7 @@
         </Reference>
 
 <!--        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="*"/>-->
-<!--        <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="*"/>-->
+        <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="*"/>
         <AdditionalFiles Include="Diana\localization\**\*.json"/>
     </ItemGroup>
 
