@@ -4,8 +4,10 @@ using Diana.Character;
 using Diana.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Diana.Cards;
 
@@ -39,6 +41,11 @@ public abstract class AbaDianaCard(
                 if (string.Equals(card.SpecialName, nameTag, StringComparison.OrdinalIgnoreCase))
                 {
                     CardPileAddResult cardPileAddResult = await CardPileCmd.Add(card, PileType.Hand);
+                    if (Owner.Creature.HasPower<WaltzPower>())
+                    {
+                        await CreatureCmd.GainBlock(Owner.Creature, Owner.Creature.GetPowerAmount<WaltzPower>(), ValueProp.Unpowered, (CardPlay) null, true);
+                    }
+                    
                     break;
                 }
             }
@@ -46,10 +53,6 @@ public abstract class AbaDianaCard(
 
         pile = null;
     }
-
-
-
-
     public int CountOfKira(int limit)
     {
         int powerAmount = Owner.Creature.GetPowerAmount<KiraPower>();
@@ -65,4 +68,59 @@ public abstract class AbaDianaCard(
 
         return 0;
     }
+    
+    public async Task GainKira()
+    {
+        await CommonActions.ApplySelf<KiraPower>(this, DynamicVars["Kira"].BaseValue);
+    }
+    public async Task GainKira(decimal amount)
+    {
+        await CommonActions.ApplySelf<KiraPower>(this, amount);
+    }
+    
+    public async Task ApplySelf<T>() where T : PowerModel
+    { 
+        await CommonActions.ApplySelf<T>(this, DynamicVars["DV"].BaseValue);
+    }
+    public async Task ApplySelf<T>(decimal amount) where T : PowerModel
+    { 
+        await CommonActions.ApplySelf<T>(this, amount);
+    }
+
+    public async Task GainBlock(CardPlay play)
+    {
+        await CommonActions.CardBlock(this, play);
+    }
+    public async Task Draw(PlayerChoiceContext choiceContext)
+    {
+        await CommonActions.Draw(this,choiceContext);
+    }
+    public async Task GainEnergy()
+    {
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
+    }
+    public async Task DamageEnemy(CardPlay play,PlayerChoiceContext choiceContext)
+    {
+        await CommonActions.CardAttack(this,play).Execute(choiceContext);
+    }
+    public void UpgradeDefaultValue(int amount)
+    {
+        DynamicVars["DV"].UpgradeValueBy(amount);
+    }
+    public void UpgradeBlockValue(int amount)
+    {
+        DynamicVars.Block.UpgradeValueBy(amount);
+    }
+    public void UpgradeDamageValue(int amount)
+    {
+        DynamicVars.Damage.UpgradeValueBy(amount);
+    }
+    public void UpgradeCardsValue(int amount)
+    {
+        DynamicVars.Cards.UpgradeValueBy(amount);
+    }
+    
+    
+    // EnergyCost.UpgradeBy(-1);
+    
 }
