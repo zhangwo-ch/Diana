@@ -29,11 +29,19 @@ public class DisturbPower : DianaPower
     //     }
     //     return (int) totalDamageNextTurn;
     // }
-    public override async Task AfterSideTurnStart(CombatSide side, CombatState combatState)
+    public override async Task BeforeTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
     {
         DisturbPower power = this;
         if (side != power.Owner.Side)
             return;
         IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), power.Owner, (Decimal) power.Amount, ValueProp.Unblockable | ValueProp.Unpowered, (Creature) null, (CardModel) null);
     }
+
+    // public override async Task AfterSideTurnStart(CombatSide side, CombatState combatState)
+    // {
+    //     DisturbPower power = this;
+    //     if (side != power.Owner.Side)
+    //         return;
+    //     IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), power.Owner, (Decimal) power.Amount, ValueProp.Unblockable | ValueProp.Unpowered, (Creature) null, (CardModel) null);
+    // }
 }

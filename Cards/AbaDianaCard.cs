@@ -21,6 +21,9 @@ public abstract class AbaDianaCard(
     bool autoAdd = true)
     : CustomCardModel(baseCost, type, rarity, target, showInCardLibrary, autoAdd)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+    [
+    ];
     public virtual string SpecialName => "";
     public virtual bool Kira => false;
 

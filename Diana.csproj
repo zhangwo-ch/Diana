@@ -88,6 +88,7 @@
       <Content Include="Powers\NewFile1.txt" />
       <Content Include="scenes\creature_visuals\sugar.tscn" />
       <Content Include="scenes\diana\diana.tscn" />
+      <Content Include="scenes\diana\DianaChar.png" />
     </ItemGroup>
 
     <ItemGroup>
