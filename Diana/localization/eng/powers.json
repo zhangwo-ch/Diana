@@ -5,9 +5,11 @@
   "DIANA-ESCAPE_POWER.title": "EscapePower",
   "DIANA-ESCAPE_POWER.smartDescription": "退却",
   "DIANA-ESCAPE_POWER.description": "",
-  "DIANA-LOVED_POWER.title": "LovedPower",
+  
+  "DIANA-LOVED_POWER.title": "着迷",
   "DIANA-LOVED_POWER.smartDescription": "着迷",
-  "DIANA-LOVED_POWER.description" : "",
+  "DIANA-LOVED_POWER.description" : "每层降低5%伤害",
+  
   "DIANA-KIRA_POWER.title": "KiraPower",
   "DIANA-KIRA_POWER.smartDescription": "",
   "DIANA-KIRA_POWER.description": "闪耀",

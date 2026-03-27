@@ -1,0 +1,6 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://biqqryhfyj6jd"]
+
+[ext_resource type="Texture2D" uid="uid://bys02r6fr36b6" path="res://Diana/images/atlases/ui_atlas.sprites/card/energy_diana.png" id="1_l2xye"]
+
+[resource]
+atlas = ExtResource("1_l2xye")

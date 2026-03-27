@@ -1,0 +1,18 @@
+﻿{
+  "DIANA-LOVED.description": "造成的攻击伤害减少",
+  "DIANA-LOVED.title": "着迷",
+  "DIANA-HEART.description": "抽一张同名牌",
+  "DIANA-HEART.title": "心连心",
+  "DIANA-CONFIDENCE.description": "提高攻击伤害",
+  "DIANA-CONFIDENCE.title": "自信",
+  "DIANA-KIRA.description": "闪耀X，每有X点闪耀可以额外触发后面的效果一次",
+  "DIANA-KIRA.title": "闪耀",
+  "DIANA-SUMMON.description": "Tooltip",
+  "DIANA-SUMMON.title": "召唤",
+  "DIANA-DISTURB.description": "每回合结束失去生命",
+  "DIANA-DISTURB.title": "心乱",
+  "DIANA-FAITH.description": "在牌组中时，战斗开始时给予1闪耀",
+  "DIANA-FAITH.title": "信仰",
+  "DIANA-ESCAPE.description": "造成的攻击伤害减少",
+  "DIANA-ESCAPE.title": "退却"
+}

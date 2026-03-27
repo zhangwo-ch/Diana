@@ -1,94 +1,153 @@
 ﻿{
   "DIANA-BASIC_ATTACK.title": "打击",
-  "DIANA-BASIC_ATTACK.description": "Deal {Damage:diff()} damage.",
+  "DIANA-BASIC_ATTACK.description": "造成 {Damage:diff()} 伤害.",
   "DIANA-BASIC_DEFEND.title": "防御",
-  "DIANA-BASIC_DEFEND.description": "Gain {Block:diff()} Block",
+  "DIANA-BASIC_DEFEND.description": "获得 {Block:diff()} 格挡",
   "DIANA-HAND.title": "牵",
   "DIANA-HAND.description": "召唤 3",
   "DIANA-GOOSE.title": "然大鹅",
-  "DIANA-GOOSE.description": "造成 {Damage:diff()} 伤害，获得2层退却 ",
+  "DIANA-GOOSE.description": "造成 {Damage:diff()} 伤害，获得{DV}层 [gold]退却[/gold] ",
   "DIANA-BIU1.title": "Biu1",
-  "DIANA-BIU1.description": "造成 {Damage:diff()} 伤害，给予5层着迷，心连心 ",
+  "DIANA-BIU1.description": "造成 {Damage:diff()} 伤害，给予5层着迷 ",
+  
   "DIANA-BIU2.title": "Biu2",
-  "DIANA-BIU2.description": "卡组闪耀1，  Gain {Block:diff()} Block,获得1闪耀，心连心",
+  "DIANA-BIU2.description": "给{DV}层 心乱 ",
+  
   "DIANA-BIU3.title": "Biu3",
-  "DIANA-BIU3.description": "下一张Biu牌额外打出1次，心连心",
+  "DIANA-BIU3.description": "下一张Biu牌额外打出1次",
+  
   "DIANA-STAGE.title": "然的舞台",
-  "DIANA-STAGE.description": "卡组闪耀1，每回合结束闪耀1/2",
-  "DIANA-QUEEN.description": "抽，自信3",
+  "DIANA-STAGE.description": "信仰，每回合张牌闪耀1/2",
+  
+  "DIANA-QUEEN.description": "抽{Cards}张牌 \n 获得 {DV}层自信",
   "DIANA-QUEEN.title": "嘉然Queen",
-  "DIANA-TOWER.description": "",
+  
+  "DIANA-TOWER.description": "抽{Cards} 张牌，闪耀：抽1张牌",
   "DIANA-TOWER.title": "灯塔",
-  "DIANA-SLEEP.description": "",
+  
+  "DIANA-SLEEP.description": "获得 {Block:diff()} 格挡，下回合抽{Cards}张牌， {Energy:energyIcons()} 能量",
   "DIANA-SLEEP.title": "栖月",
-  "DIANA-CLOUD.description": "",
-  "DIANA-CLOUD.title": "棉花云冲鸭！",
-  "DIANA-RELAX.description": "",
+  
+  "DIANA-CLOUD.description": "抽牌5，获得 {Block:diff()} 格挡",
+  "DIANA-CLOUD.title": "冲鸭！",
+  
+  "DIANA-RELAX.description": "对所有敌人造成{Damage:diff()} 伤害，把这张牌放入抽牌堆顶部",
   "DIANA-RELAX.title": "摆大烂",
-  "DIANA-MUA.description": "给3/5着迷，本回合着迷层数不会下降",
+  
+  "DIANA-MUA.description": "信仰，所有敌人{DV} 层着迷，一回合内着迷层数不会下降",
   "DIANA-MUA.title": "Mua",
-  "DIANA-WHO.description": "",
+  
+  "DIANA-WHO.description": "目标每有一层力量，给予{DV}层心乱， \n 目标失去所有力量",
   "DIANA-WHO.title": "你小炒肉谁啊",
-  "DIANA-D_J.description": "力敏",
+  
+  "DIANA-D_J.description": "获得{StrengthPower}层力量和敏捷",
   "DIANA-D_J.title": "帝江",
-  "DIANA-FIRE.description": "伤害，闪耀，易伤",
+  
+  "DIANA-FIRE.description": "造成{Damage:diff()} 伤害，给予1[gold]易伤[/gold]，获得1闪耀",
   "DIANA-FIRE.title": "玩火小帝江",
-  "DIANA-HAPPY.description": "自信，抽牌",
+  
+  "DIANA-HAPPY.description": "5/8自信，抽1牌",
   "DIANA-HAPPY.title": "快乐小帝江",
-  "DIANA-BAR.description": "3*3",
+  
+  "DIANA-BAR.description": "造成{Damage:diff()} 伤害*3",
   "DIANA-BAR.title": "小打气筒",
-  "DIANA-SWEET.description": "固有，抽，E，闪耀，消耗",
+  
+  "DIANA-SWEET.description": "抽{Cards}张牌， \n 获得 {Energy:energyIcons()} ， \n 获得{Kira}层闪耀",
   "DIANA-SWEET.title": "最甜甜甜的小草莓",
-  "DIANA-PUNCH.description": "易伤，伤害",
+  
+  "DIANA-PUNCH.description": "1[gold]易伤[/gold]，造成{Damage:diff()} 伤害",
   "DIANA-PUNCH.title": "给你一拳",
-  "DIANA-PONG.description": "",
+  
+  "DIANA-PONG.description": "造成{Damage:diff()} 伤害。 \n 闪耀：获得{Block:diff()} 格挡。",
   "DIANA-PONG.title": "砰",
-  "DIANA-HEART_TO_YOU.description": "卡组闪耀，消耗1闪耀+2E",
+  
+  "DIANA-HEART_TO_YOU.description": "获得{DV} 层闪耀",
   "DIANA-HEART_TO_YOU.title": "比心",
-  "DIANA-KILL.description": "",
+  
+  "DIANA-KILL.description": "对着迷伤害翻倍",
   "DIANA-KILL.title": "把Ta杀了吗",
-  "DIANA-DEATH.description": "",
+  
+  "DIANA-DEATH.description": "本回合每次打出一张牌造成{DV}伤害",
   "DIANA-DEATH.title": "别动，我在为你定义死亡",
-  "DIANA-CASTLE.description": "",
+  
+  "DIANA-CASTLE.description": "闪耀6，本回合50%减伤",
   "DIANA-CASTLE.title": "糖果城堡",
-  "DIANA-PULL1.description": "格挡，心连心",
-  "DIANA-PULL1.title": "Pull1",
-  "DIANA-PULL2.description": "自信，心连心",
-  "DIANA-PULL2.title": "Pull2",
-  "DIANA-WALTZ.description": "",
+  
+  "DIANA-PULL1.description": "获得 {Block:diff()} 格挡",
+  "DIANA-PULL1.title": "牵",
+  
+  "DIANA-PULL2.description": " 获得{DV}层自信。",
+  "DIANA-PULL2.title": "牵",
+  
+  "DIANA-WALTZ.description": "触发心连心获得{DV}格挡",
   "DIANA-WALTZ.title": "爱的华尔兹",
-  "DIANA-OUT.description": "",
+  
+  "DIANA-OUT.description": "造成{Damage:diff()}伤害，目标每点着迷额外？伤害，移除目标所有着迷",
   "DIANA-OUT.title": "你，出去",
-  "DIANA-ALONE.description": "",
+  
+  "DIANA-ALONE.description": "10/5 退却 ，抽4牌，2E，消耗",
   "DIANA-ALONE.title": "孤身",
-  "DIANA-MEAN.description": "",
+  
+  "DIANA-MEAN.description": "造成{Damage:diff()}伤害，抽牌1，闪耀5：抽牌1",
   "DIANA-MEAN.title": "说你呢",
-  "DIANA-FAINT.description": "",
+  
+  "DIANA-FAINT.description": "获得 2 退却，获得 {Block:diff()} 格挡 ",
   "DIANA-FAINT.title": "被气晕",
-  "DIANA-LAUGH.description": "",
+  
+  "DIANA-LAUGH.description": "造成{Damage:diff()}伤害，如果目标有着迷获得2 {Energy:energyIcons()}",
   "DIANA-LAUGH.title": "啊，笑死",
-  "DIANA-INFATUATE.description": "",
+  
+  "DIANA-INFATUATE.description": "每次给予着迷会给予2/3心乱",
   "DIANA-INFATUATE.title": "神魂颠倒",
-  "DIANA-PAPER_PLANE.description": "",
+  
+  "DIANA-PAPER_PLANE.description": "抽1/2 牌，给予所有敌人着迷，废案",
   "DIANA-PAPER_PLANE.title": "纸飞机",
-  "DIANA-CAT.description": "",
+  
+  "DIANA-CAT.description": "每当有敌人着迷获得{DV}层格挡",
   "DIANA-CAT.title": "猫中毒",
-  "DIANA-BOOM.description": "",
+  
+  "DIANA-BOOM.description": "对所有敌人造成{Damage:diff()}伤害，所有人{DV}获得[gold]易伤[/gold] [gold]虚弱[/gold] ",
   "DIANA-BOOM.title": "爆了",
-  "DIANA-C4.description": "",
+  
+  "DIANA-C4.description": "3/2回合，对所有敌人造成{Damage:diff()}伤害",
   "DIANA-C4.title": "包在嘉然身上",
-  "DIANA-SHADOW.description": "",
+  
+  "DIANA-SHADOW.description": "升级：保留，消耗手中所有状态和诅咒，每张获得1E，并抽{Cards:diff}张牌",
   "DIANA-SHADOW.title": "影子然",
-  "DIANA-BABY.description": "",
+  
+  "DIANA-BABY.description": "3回合3伤害",
   "DIANA-BABY.title": "宝宝然",
-  "DIANA-TWIN.description": "",
+  
+  "DIANA-TWIN.description": "信仰，获得1闪耀，目标敌人失去 {DV:diff}力量",
   "DIANA-TWIN.title": "双子然",
-  "DIANA-CAN.description": "",
+  
+  "DIANA-CAN.description": "给予目标闪耀层数心乱",
   "DIANA-CAN.title": "我可以吗",
-  "DIANA-FOOD.description": "",
+  
+  "DIANA-FOOD.description": "恢复{Heal}生命",
   "DIANA-FOOD.title": "干饭",
-  "DIANA-ROTATE.description": "",
+  
+  "DIANA-ROTATE.description": "造成{Damage:diff()}伤害{DV}次，打出后本局游戏额外攻击1次",
   "DIANA-ROTATE.title": "空中飞然",
-  "DIANA-TALLER.description": "",
-  "DIANA-TALLER.title": "一米八"
+  
+  "DIANA-TALLER.description": "加{MaxHp}上限， NL 小然还会长高",
+  "DIANA-TALLER.title": "一米八",
+
+  "DIANA-BIRTHDAY.description": "抽{Cards:diff}张牌， \n 获得 {Energy:energyIcons()}",
+  "DIANA-BIRTHDAY.title": "嘉然生日会",
+
+  "DIANA-FIREWORKS.description": "将所有牌洗入抽牌堆。 \n 抽{Cards:diff}张牌",
+  "DIANA-FIREWORKS.title": "烟花",
+  
+  "DIANA-ENOUGH.description": "敌人在本回合失去{DV:diff}层力量",
+  "DIANA-ENOUGH.title": "差不多的了哈",
+
+  "DIANA-LAZY.description": "至少有{DV:diff}张手牌可以打出 \n 获得 {Energy:energyIcons()} {Energy:energyIcons()}",
+  "DIANA-LAZY.title": "懒然然",
+
+  "DIANA-COME.description": "获得{Block:diff}  格挡 \n 给予敌人{D:diff}层心乱",
+  "DIANA-COME.title": "勾",
+  
+  "DIANA-SPACE.description": "获得等同于自身闪耀层数格挡",
+  "DIANA-SPACE.title": "异空间"
 }

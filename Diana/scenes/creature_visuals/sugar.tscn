@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://c1jhfyt6g1j1i"]
+
+[ext_resource type="Texture2D" uid="uid://drrgbrffubxe2" path="res://Diana/scenes/creature_visuals/sugar.png" id="1_sln7y"]
+
+[node name="sugar" type="Node2D"]
+
+[node name="Visuals" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-3.0000005, -107.99999)
+scale = Vector2(0.3888889, 0.3888889)
+texture = ExtResource("1_sln7y")
+
+[node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -83.0
+offset_top = -385.0
+offset_right = 89.0
+offset_bottom = 5.0
+
+[node name="CenterPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(1, -110)
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(3, -233)

@@ -18,7 +18,6 @@
         </Reference>
         <Reference Include="sts2">
             <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
-            <Publicize>False</Publicize> <!--Allows private/protected field references but may cause errors.-->
             <Private>false</Private>
         </Reference>
         <Reference Include="BaseLib">
@@ -56,44 +55,7 @@
 
     <ItemGroup>
       <Content Include="Diana.json" />
-      <Content Include="images\atlases\ui_atlas.sprites\card\energy_diana.png" />
-      <Content Include="images\atlases\ui_atlas.sprites\card\energy_diana.tres" />
-      <Content Include="images\cards\diana-basic_attack.png" />
-      <Content Include="images\cards\diana-basic_defend.png" />
-      <Content Include="images\cards\diana-goose.png" />
-      <Content Include="images\cards\diana-hand.png" />
-      <Content Include="images\characters\diana\mycharacter_idle.png" />
-      <Content Include="images\diana\character_icon_diana.png" />
-      <Content Include="images\diana\character_icon_diana.png.import" />
-      <Content Include="images\diana\char_select_diana.png" />
-      <Content Include="images\diana\char_select_diana_locked.png" />
-      <Content Include="images\diana\char_select_diana_locked.png.import" />
-      <Content Include="images\diana\map_marker_diana.png" />
-      <Content Include="images\diana\map_marker_diana.png.import" />
-      <Content Include="images\diana\char_select_bg_diana.png" />
-      <Content Include="images\diana\placeholder.png" />
-      <Content Include="images\diana\placeholder.png.import" />
-      <Content Include="images\diana\powers\big\test_power.png" />
-      <Content Include="images\diana\powers\big\test_power.png.import" />
-      <Content Include="images\diana\powers\test_power.png" />
-      <Content Include="images\diana\powers\test_power.png.import" />
-      <Content Include="images\powers\example_buff.png" />
-      <Content Include="images\powers\example_debuff.png" />
-      <Content Include="images\relics\outline\starter_relic.png" />
-      <Content Include="images\relics\starter_relic.png" />
-      <Content Include="images\ui\charSelect\mycharacterPortrait.jpg" />
-      <Content Include="images\ui\charSelect\mycharacterPortrait.png" />
-      <Content Include="images\ui\top_panel\character_icon_diana.png" />
-      <Content Include="images\ui\top_panel\character_icon_diana_outline.png" />
-      <Content Include="Powers\NewFile1.txt" />
-      <Content Include="scenes\creature_visuals\sugar.tscn" />
-      <Content Include="scenes\diana\diana.tscn" />
-      <Content Include="scenes\diana\DianaChar.png" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="images\atlases\ui_atlas.sprites\diana\" />
-      <Folder Include="images\diana\cards\" />
+      <Content Include="Scripts\Powers\NewFile1.txt" />
     </ItemGroup>
 
     <!-- 自动复制 dll 和 json -->
