@@ -8,7 +8,7 @@
   "DIANA-GOOSE.title": "然大鹅",
   "DIANA-GOOSE.description": "造成{Damage:diff()}点伤害。\n获得{DV:diff()}层[gold]退却[/gold]。",
   "DIANA-BIU1.title": "Biu1",
-  "DIANA-BIU1.description": "造成 {Damage:diff()} 伤害，给予5层着迷 ",
+  "DIANA-BIU1.description": "造成 {Damage:diff()} 伤害。\n给予5层着迷 ",
   
   "DIANA-BIU2.title": "Biu2",
   "DIANA-BIU2.description": "给{DV:diff()}层 心乱 ",
