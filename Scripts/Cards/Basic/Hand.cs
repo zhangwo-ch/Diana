@@ -8,7 +8,7 @@ namespace Diana.Scripts.Cards.Basic;
 
 
 public class Hand() : AbaDianaCard(1, CardType.Skill,
-    CardRarity.Basic, TargetType.Self)
+    CardRarity.Quest, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new SummonVar(3 )];
     

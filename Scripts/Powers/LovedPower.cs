@@ -29,7 +29,18 @@ public class LovedPower :DianaPower
         if (dealer == Owner && isPoweredAttack)
         {
             // Each stack red 5% damage
-            return 1m - (Amount * 0.05m);
+            if (Amount==1)
+            {
+                return 0.75M;
+            }
+            else if (Amount==2)
+            {
+                return 0.6M;
+            }
+            else
+            {
+                return 0.5M;
+            }
         }
 
         return 1m;
@@ -41,7 +52,7 @@ public class LovedPower :DianaPower
             LovedPower power = this;
             if (side != CombatSide.Enemy)
                 return;
-            await PowerCmd.Remove((PowerModel) power);
+            int num = await PowerCmd.ModifyAmount(power, -3M, (Creature) null, (CardModel) null);
         }
     }
 }

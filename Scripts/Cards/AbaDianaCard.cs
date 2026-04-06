@@ -31,6 +31,10 @@ public abstract class AbaDianaCard(
 
     public override IEnumerable<string> AllPortraitPaths => [PortraitPath];
 
+    public virtual async Task HeartToHeart()
+    {
+       await HeartToHeart(SpecialName);
+    }
     public virtual async Task HeartToHeart(string nameTag)
     {
         CardPile pile = PileType.Draw.GetPile(Owner);
@@ -82,9 +86,9 @@ public abstract class AbaDianaCard(
         await CommonActions.ApplySelf<T>(this, amount);
     }
 
-    public async Task GainBlock(CardPlay play)
+    public async Task<Decimal> GainBlock(CardPlay play)
     {
-        await CommonActions.CardBlock(this, play);
+        return await CommonActions.CardBlock(this, play);
     }
     public async Task Draw(PlayerChoiceContext choiceContext)
     {

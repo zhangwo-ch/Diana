@@ -12,7 +12,7 @@ public class Laugh() : AbaDianaCard(2, CardType.Attack,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(14, ValueProp.Move),
+        new DamageVar(15, ValueProp.Move),
         new EnergyVar(2)
     ];
 
@@ -29,6 +29,6 @@ public class Laugh() : AbaDianaCard(2, CardType.Attack,
 
     protected override void OnUpgrade()
     {
-        UpgradeDamageValue(4);
+        UpgradeDamageValue(5);
     }
 }

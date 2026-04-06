@@ -1,4 +1,5 @@
 ﻿using BaseLib.Utils;
+using Diana.Scripts.KeyWords;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -17,7 +18,8 @@ public class Sleep() : AbaDianaCard(2, CardType.Skill,
         new CardsVar(2),
         new EnergyVar(2)
     ];
-
+    public override IEnumerable<CardKeyword> CanonicalKeywords => 
+        [MyKeywords.Faith];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)

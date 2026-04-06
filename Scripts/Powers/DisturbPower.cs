@@ -1,5 +1,7 @@
 ﻿using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Commands.Builders;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -14,7 +16,15 @@ public class DisturbPower : DianaPower
 {
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    
+
+    // public override async Task AfterAttack(AttackCommand command)
+    // {
+    //     // 任意角色攻击
+    //     DisturbPower power = this;
+    //     IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), power.Owner, power.Amount, ValueProp.Unpowered, null, null);
+    //     await PowerCmd.Decrement(power);
+    // }
+
     // public int CalculateTotalDamageNextTurn()
     // {
     //     Decimal totalDamageNextTurn = 0M;

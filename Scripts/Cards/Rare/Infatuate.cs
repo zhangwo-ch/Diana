@@ -1,4 +1,5 @@
-﻿using Diana.Scripts.Powers;
+﻿using Diana.Scripts.KeyWords;
+using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -13,7 +14,8 @@ public class Infatuate() : AbaDianaCard(2, CardType.Power,
     [
         new ("DV", 2)
     ];
-
+    public override IEnumerable<CardKeyword> CanonicalKeywords => 
+        [MyKeywords.Faith];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)

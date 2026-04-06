@@ -14,8 +14,8 @@ public class Mean() : AbaDianaCard(1, CardType.Attack,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(8, ValueProp.Move),
-        new CardsVar(1)
+        new DamageVar(10, ValueProp.Move),
+        // new CardsVar(1)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
         [];
@@ -28,8 +28,8 @@ public class Mean() : AbaDianaCard(1, CardType.Attack,
         CardPlay play)
     {
         await DamageEnemy(play, choiceContext);
-        await Draw(choiceContext);
-        for (int i = 0; i < CountOfKira(5); i++)
+        // await Draw(choiceContext);
+        for (int i = 0; i < CountOfKira(); i++)
         {
             await CardPileCmd.Draw(choiceContext, 1, Owner);
         }

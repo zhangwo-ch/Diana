@@ -6,12 +6,12 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace Diana.Scripts.Cards.Uncommon;
 
 
-public class Food() : AbaDianaCard(0, CardType.Skill,
+public class Food() : AbaDianaCard(1, CardType.Skill,
     CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new HealVar(3)
+        new HealVar(6)
     ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
@@ -28,6 +28,6 @@ public class Food() : AbaDianaCard(0, CardType.Skill,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Heal.UpgradeValueBy(2);
+        DynamicVars.Heal.UpgradeValueBy(3);
     }
 }

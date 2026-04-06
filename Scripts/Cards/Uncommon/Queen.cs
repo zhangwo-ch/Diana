@@ -1,4 +1,5 @@
 ﻿using BaseLib.Utils;
+using Diana.Scripts.KeyWords;
 using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -20,7 +21,8 @@ public class Queen() : AbaDianaCard(1, CardType.Skill,
     [
         HoverTipFactory.FromPower<ConfidencePower>(),
     ];        
-
+    public override IEnumerable<CardKeyword> CanonicalKeywords => 
+        [MyKeywords.Faith];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)

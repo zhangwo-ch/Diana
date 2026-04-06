@@ -15,9 +15,11 @@ public class Biu1() : AbaDianaCard(1, CardType.Attack,
 {
     public override string SpecialName => "BIU";
     protected override IEnumerable<DynamicVar> CanonicalVars => 
-        [new DamageVar(6, ValueProp.Move),new("Loved",5)];
+        [
+            new DamageVar(8, ValueProp.Move),
+            new("DV",1)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Heart];
+        [MyKeywords.Heart,MyKeywords.Faith];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
         HoverTipFactory.FromPower<LovedPower>(),
@@ -27,7 +29,7 @@ public class Biu1() : AbaDianaCard(1, CardType.Attack,
         CardPlay play)
     {
         await CommonActions.CardAttack(this,play).Execute(choiceContext);
-        await CommonActions.Apply<LovedPower>(play.Target, this, DynamicVars["Loved"].BaseValue);
+        await CommonActions.Apply<LovedPower>(play.Target, this, DynamicVars["DV"].BaseValue);
 
         await HeartToHeart(SpecialName);
     }
@@ -36,7 +38,7 @@ public class Biu1() : AbaDianaCard(1, CardType.Attack,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2m);
-        DynamicVars["Loved"].UpgradeValueBy(3m);
+        DynamicVars.Damage.UpgradeValueBy(1m);
+        DynamicVars["DV"].UpgradeValueBy(1m);
     }
 }

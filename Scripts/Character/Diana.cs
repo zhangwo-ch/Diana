@@ -1,5 +1,6 @@
 ﻿using BaseLib.Abstracts;
 using Diana.Scripts.Cards.Basic;
+using Diana.Scripts.Cards.Common;
 using Diana.Scripts.Cards.Uncommon;
 using Diana.Scripts.Relics;
 using Godot;
@@ -19,24 +20,26 @@ public class Diana : PlaceholderCharacterModel
     public override Color EnergyLabelOutlineColor => new(0.1f, 0.1f, 1f);
 
     // 人物性别（男女中立）
-    public override CharacterGender Gender => CharacterGender.Masculine;
+    public override CharacterGender Gender => CharacterGender.Feminine;
 
     // 初始血量
-    public override int StartingHp => 80;
+    public override int StartingHp => 75;
 
-    // public override string CustomMapMarkerPath => "res://images/diana/map_marker_diana.png";
+    public override string CustomMapMarkerPath => "res://Diana/scenes/diana/map_marker.png";
     // 人物模型tscn路径。要自定义见下。
     public override string CustomVisualPath => "res://Diana/scenes/diana/diana.tscn";
 
     // 卡牌拖尾路径。
     // public override string CustomTrailPath => "res://scenes/vfx/card_trail_ironclad.tscn";
+    
     // 人物头像路径。
-    public override string CustomIconTexturePath => "res://icon.svg";
-    // public override string CustomIconTexturePath => "res://Diana/images/diana/character_icon_diana.png";
+    public override string CustomIconTexturePath => "res://Diana/scenes/diana/Icon.svg";
+    
     // 人物头像2号。
     // public override string CustomIconPath => "res://scenes/ui/character_icons/ironclad_icon.tscn";
+    
     // 能量表盘tscn路径。要自定义见下。
-    // public override string CustomEnergyCounterPath => "res://test/scenes/test_energy_counter.tscn";
+    public override string CustomEnergyCounterPath => "res://Diana/scenes/diana_energy_counter.tscn";
     // 篝火休息动画。
     // public override string CustomRestSiteAnimPath => "res://scenes/rest_site/characters/ironclad_rest_site.tscn";
     // 商店人物动画。
@@ -54,11 +57,9 @@ public class Diana : PlaceholderCharacterModel
     public override string CustomCharacterSelectBg => "res://Diana/scenes/diana/diana_bg.tscn";
 
     // 人物选择图标。
-    // public override string CustomCharacterSelectIconPath => "res://test/images/char_select_test.png";
-    public override string CustomCharacterSelectIconPath => "res://Diana/images/diana/char_select_diana.png";
+    public override string CustomCharacterSelectIconPath => "res://Diana/scenes/diana/char_select.png";
 
     // 人物选择图标-锁定状态。
-    // public override string CustomCharacterSelectLockedIconPath => "res://test/images/char_select_test_locked.png";
     public override string CustomCharacterSelectLockedIconPath =>
         "res://Diana/images/diana/char_select_diana_locked.png";
 
@@ -100,8 +101,8 @@ public class Diana : PlaceholderCharacterModel
         ModelDb.Card<BasicDefend>(),
         ModelDb.Card<BasicDefend>(),
         ModelDb.Card<BasicDefend>(),
-        ModelDb.Card<Hand>(),
-        ModelDb.Card<Goose>(),
+        ModelDb.Card<Mean>(),
+        ModelDb.Card<Biu1>(),
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<MyRelic>()];
@@ -113,7 +114,7 @@ public class Diana : PlaceholderCharacterModel
 
     // UI colors
     public override Color DialogueColor => new("1A3C5E");
-    public override Color MapDrawingColor => new("4FC3F7");
+    public override Color MapDrawingColor => new("E799B0");
     public override Color RemoteTargetingLineColor => new("81D4FA");
     public override Color RemoteTargetingLineOutline => new("1A5276FF");
 }

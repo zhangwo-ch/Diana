@@ -15,8 +15,8 @@ public class Boom() : AbaDianaCard(2, CardType.Attack,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(12, ValueProp.Move),
-        new ("DV",1),
+        new DamageVar(15, ValueProp.Move),
+        new ("DV",2),
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
         [];
@@ -43,7 +43,7 @@ public class Boom() : AbaDianaCard(2, CardType.Attack,
 
     protected override void OnUpgrade()
     {
-        UpgradeDamageValue(4);
+        UpgradeDamageValue(5);
         UpgradeDefaultValue(1);
     }
 }

@@ -2,17 +2,18 @@
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
-namespace Diana.Scripts.Cards.Common;
+namespace Diana.Scripts.Cards.Uncommon;
 
 public class Lazy() : AbaDianaCard(0, CardType.Skill,
-    CardRarity.Common, TargetType.Self)
+    CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new EnergyVar(2),
         new("DV", 8)
     ];
-
+    public override IEnumerable<CardKeyword> CanonicalKeywords => 
+        [CardKeyword.Retain,CardKeyword.Exhaust];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
@@ -22,7 +23,7 @@ public class Lazy() : AbaDianaCard(0, CardType.Skill,
 
     protected override void OnUpgrade()
     {
-        UpgradeDefaultValue(-1);
+        UpgradeEnergyValue(1);
     }
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;

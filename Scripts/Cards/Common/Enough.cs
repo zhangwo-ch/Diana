@@ -1,4 +1,5 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+﻿using Diana.Scripts.Powers;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -14,23 +15,23 @@ public class Enough() : AbaDianaCard(0, CardType.Skill,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new ("DV", 3)
+        new ("DV", 2)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [CardKeyword.Exhaust,CardKeyword.Innate];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
-    [
-        HoverTipFactory.FromPower<StrengthPower>(),
-    ];
+        [CardKeyword.Exhaust];
+    // protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
+    // [
+    //     HoverTipFactory.FromPower<StrengthPower>(),
+    // ];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-      PiercingWailPower piercingWailPower = await PowerCmd.Apply<PiercingWailPower>(play.Target, DynamicVars["DV"].BaseValue, Owner.Creature, (CardModel) this);
+        await PowerCmd.Apply<LovedPower>(play.Target, DynamicVars["DV"].BaseValue, Owner.Creature, (CardModel) this);
     }
 
     protected override void OnUpgrade()
     {
-        UpgradeDefaultValue(2);
+        UpgradeDefaultValue(1);
     }
 }

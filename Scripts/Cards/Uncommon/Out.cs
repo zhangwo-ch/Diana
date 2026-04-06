@@ -11,14 +11,14 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Diana.Scripts.Cards.Uncommon;
 
 
-public class Out() : AbaDianaCard(1, CardType.Attack,
+public class Out() : AbaDianaCard(2, CardType.Attack,
     CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     // Warning  缺失！！
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CalculationBaseVar(9),
-        new ExtraDamageVar(1M),
+        new CalculationBaseVar(18),
+        new ExtraDamageVar(6M),
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
             (Func<CardModel, Creature, Decimal>) (
                 (_, target) => target != null ? target.GetPowerAmount<LovedPower>() : 0))
@@ -39,7 +39,7 @@ public class Out() : AbaDianaCard(1, CardType.Attack,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.ExtraDamage.UpgradeValueBy(1M);
+        this.DynamicVars.ExtraDamage.UpgradeValueBy(4M);
         // UpgradeDamageValue(4);
     }
 }

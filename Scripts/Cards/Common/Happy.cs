@@ -1,4 +1,5 @@
 ﻿using BaseLib.Utils;
+using Diana.Scripts.KeyWords;
 using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -14,26 +15,25 @@ public class Happy() : AbaDianaCard(1, CardType.Skill,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new CardsVar(1),
-        new("Confidence",5)
+        new("DV",5)
     ];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
         HoverTipFactory.FromPower<ConfidencePower>(),
     ];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => 
+        [MyKeywords.Faith];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
         await CommonActions.Draw(this, choiceContext);
-        await CommonActions.ApplySelf<ConfidencePower>(this, DynamicVars["Confidence"].BaseValue);
+        await ApplySelf<ConfidencePower>();
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Confidence"].UpgradeValueBy(3);
-        // DynamicVars.Cards.UpgradeValueBy(1);
+        UpgradeDefaultValue(3);
     }
 }

@@ -5,6 +5,8 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Diana.Scripts.Cards.Uncommon;
 
@@ -14,7 +16,7 @@ public class Tower() : AbaDianaCard(1, CardType.Skill,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CardsVar(2)
+        new CardsVar(3)
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
@@ -25,10 +27,7 @@ public class Tower() : AbaDianaCard(1, CardType.Skill,
         CardPlay play)
     {
         await CommonActions.Draw(this,choiceContext);
-        for (var i = 0; i < CountOfKira(); i++)
-        {
-            await CardPileCmd.Draw(choiceContext, 1, Owner);
-        }
+        await PowerCmd.Apply<DrawCardsNextTurnPower>(Owner.Creature, CountOfKira(), Owner.Creature, (CardModel)this);
     }
 
     protected override void OnUpgrade()

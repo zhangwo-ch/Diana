@@ -16,7 +16,7 @@ public class Pull1() : AbaDianaCard(1, CardType.Skill,
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new BlockVar(8, ValueProp.Move)
+        new BlockVar(9, ValueProp.Move)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
         [MyKeywords.Faith,MyKeywords.Heart];

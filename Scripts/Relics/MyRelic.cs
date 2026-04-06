@@ -14,7 +14,7 @@ namespace Diana.Scripts.Relics;
 
 
 [Pool(typeof(DianaRelicPool))]
-public class MyRelic : CustomRelicModel
+public class MyRelic : DianaRelic
 {
     public override RelicRarity Rarity =>
         RelicRarity.Starter;
@@ -24,14 +24,12 @@ public class MyRelic : CustomRelicModel
             return;
         this.Flash();
         CardPile pile = PileType.Deck.GetPile(Owner);
-        // 统计 pile.Cards 中所有 AbaDianaCard 且 Kira == true 的卡牌数量
+        // 统计 pile.Cards 中所有 AbaDianaCard 且 Faith！！！只看关键字
         int kiraTrueCount = pile.Cards.Count(card =>
             card.Keywords.Contains(MyKeywords.Faith));
         KiraPower kiraPower = await PowerCmd.Apply<KiraPower>
-            (this.Owner.Creature, kiraTrueCount, 
+            (this.Owner.Creature,2* kiraTrueCount, 
                 this.Owner.Creature, (CardModel) null);
-        
-        
         
     }
     

@@ -6,15 +6,15 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace Diana.Scripts.Cards.Common;
+namespace Diana.Scripts.Cards.Uncommon;
 
 public class Come() : AbaDianaCard(1, CardType.Skill,
-    CardRarity.Common, TargetType.AnyEnemy)
+    CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new ("DV", 2),
-        new BlockVar(7,ValueProp.Move)  
+        new ("DV", 3),
+        new BlockVar(8,ValueProp.Move)  
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [

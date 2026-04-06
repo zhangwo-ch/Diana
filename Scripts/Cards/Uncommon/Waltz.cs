@@ -1,4 +1,5 @@
-﻿using Diana.Scripts.Powers;
+﻿using Diana.Scripts.KeyWords;
+using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -13,6 +14,8 @@ public class Waltz() : AbaDianaCard(1, CardType.Power,
     [
         new ("DV", 3)
     ];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => 
+        [MyKeywords.Faith];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
