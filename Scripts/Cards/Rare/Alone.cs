@@ -28,7 +28,7 @@ public class Alone() : AbaDianaCard(0, CardType.Skill,
     {
         await Draw(choiceContext);
         await GainEnergy();
-        await ApplySelf<EscapePower>();
+        await ApplySelf<EscapePower>(choiceContext);
     }
 
     protected override void OnUpgrade()

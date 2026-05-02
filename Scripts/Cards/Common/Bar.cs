@@ -19,7 +19,7 @@ public class Bar() : AbaDianaCard(1, CardType.Attack,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.CardAttack(this, play, 2).Execute(choiceContext);
+        await CommonActions.CardAttack(this, play, 3).Execute(choiceContext);
     }
 
     protected override void OnUpgrade()

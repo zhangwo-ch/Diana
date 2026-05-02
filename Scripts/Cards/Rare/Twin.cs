@@ -1,4 +1,5 @@
-﻿using Diana.Scripts.KeyWords;
+﻿using BaseLib.Utils;
+using Diana.Scripts.KeyWords;
 using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -35,8 +36,7 @@ public class Twin() : AbaDianaCard(1, CardType.Skill,
         Twin cardSource = this;
         foreach (Creature hittableEnemy in (IEnumerable<Creature>)CombatState.HittableEnemies)
         {
-            await PowerCmd.Apply<StrengthPower>(hittableEnemy, -cardSource.DynamicVars["DV"].BaseValue,
-                cardSource.Owner.Creature, (CardModel)cardSource);
+            await CommonActions.Apply<LovedPower>(hittableEnemy, this,-DynamicVars["DV"].BaseValue);
         }
     }
 

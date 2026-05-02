@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Diana.Scripts.Cards.Common;
 
@@ -14,8 +15,8 @@ public class Happy() : AbaDianaCard(1, CardType.Skill,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CardsVar(1),
-        new("DV",5)
+        new("DV",2),
+        new EnergyVar(1)
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
@@ -28,12 +29,13 @@ public class Happy() : AbaDianaCard(1, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.Draw(this, choiceContext);
-        await ApplySelf<ConfidencePower>();
+        await ApplySelf<ConfidencePower>(choiceContext);
+        await ApplySelf<EnergyNextTurnPower>(choiceContext,DynamicVars.Energy.BaseValue);
     }
 
     protected override void OnUpgrade()
     {
-        UpgradeDefaultValue(3);
+        UpgradeDefaultValue(1);
+        UpgradeEnergyValue(1);
     }
 }

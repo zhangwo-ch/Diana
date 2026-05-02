@@ -28,7 +28,7 @@ public class Queen() : AbaDianaCard(1, CardType.Skill,
         CardPlay play)
     {
         await CommonActions.Draw(this,choiceContext);
-        await ApplySelf<ConfidencePower>();
+        await ApplySelf<ConfidencePower>(choiceContext);
     }
 
     protected override void OnUpgrade()

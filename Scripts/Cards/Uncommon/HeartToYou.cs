@@ -1,4 +1,5 @@
-﻿using Diana.Scripts.KeyWords;
+﻿using BaseLib.Utils;
+using Diana.Scripts.KeyWords;
 using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -28,7 +29,8 @@ public class HeartToYou() : AbaDianaCard(0, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await ApplySelf<KiraPower>();
+        await CommonActions.ApplySelf<KiraPower>(this, DynamicVars["DV"].BaseValue);
+        // await ApplySelf<KiraPower>();
         await GainBlock(play);
     }
 

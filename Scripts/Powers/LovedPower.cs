@@ -52,7 +52,7 @@ public class LovedPower :DianaPower
             LovedPower power = this;
             if (side != CombatSide.Enemy)
                 return;
-            int num = await PowerCmd.ModifyAmount(power, -3M, (Creature) null, (CardModel) null);
+            await PowerCmd.ModifyAmount(choiceContext, power, -3M, null, null);
         }
     }
 }

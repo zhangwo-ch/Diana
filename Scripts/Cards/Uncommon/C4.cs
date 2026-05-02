@@ -1,4 +1,5 @@
-﻿using Diana.Scripts.Powers;
+﻿using BaseLib.Utils;
+using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -24,9 +25,11 @@ public class C4() : AbaDianaCard(1, CardType.Skill,
         CardPlay play)
     {
         // await ApplySelf<C4Power>();
-    (await PowerCmd.Apply<C4Power>
-            (Owner.Creature, DynamicVars["DV"].BaseValue, Owner.Creature, (CardModel) this))
-        .SetDamage(DynamicVars.Damage.BaseValue);
+        (await CommonActions.Apply<C4Power>(Owner.Creature, this, DynamicVars["DV"].BaseValue)).SetDamage(DynamicVars.Damage.BaseValue);
+    //     
+    // (await PowerCmd.Apply<C4Power>
+    //         (Owner.Creature, DynamicVars["DV"].BaseValue, Owner.Creature, (CardModel) this))
+    //     .SetDamage(DynamicVars.Damage.BaseValue);
     }
 
     protected override void OnUpgrade()

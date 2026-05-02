@@ -1,4 +1,5 @@
-﻿using Diana.Scripts.Powers;
+﻿using BaseLib.Utils;
+using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -27,7 +28,7 @@ public class Enough() : AbaDianaCard(0, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await PowerCmd.Apply<LovedPower>(play.Target, DynamicVars["DV"].BaseValue, Owner.Creature, (CardModel) this);
+        await CommonActions.Apply<LovedPower>(play.Target, this,DynamicVars["DV"].BaseValue);
     }
 
     protected override void OnUpgrade()

@@ -22,7 +22,7 @@ public class Shadow() : AbaDianaCard(5, CardType.Power,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await ApplySelf<PlatingPower>();
+        await ApplySelf<PlatingPower>(choiceContext);
     }
 
     protected override void OnUpgrade()

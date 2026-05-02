@@ -22,7 +22,7 @@ public class Cat() : AbaDianaCard(1, CardType.Power,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await ApplySelf<CatPower>();
+        await ApplySelf<CatPower>(choiceContext);
     }
 
     protected override void OnUpgrade()

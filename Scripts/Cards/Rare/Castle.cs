@@ -28,7 +28,7 @@ public class Castle() : AbaDianaCard(1, CardType.Power,
         CardPlay play)
     {
         await GainKira();
-        await ApplySelf<CastlePower>();
+        await ApplySelf<CastlePower>(choiceContext);
     }
 
     protected override void OnUpgrade()

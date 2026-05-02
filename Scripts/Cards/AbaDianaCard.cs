@@ -1,11 +1,14 @@
 ﻿using BaseLib.Abstracts;
 using BaseLib.Utils;
+using Diana.Scripts.Cards.ArtCards;
 using Diana.Scripts.Character;
 using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Diana.Scripts.Cards;
@@ -25,12 +28,43 @@ public abstract class AbaDianaCard(
     public virtual bool Kira => false;
 
     // public override CardPoolModel Pool => ModelDb.CardPool<DianaCardPool>();
-    public override string PortraitPath => $"res://Diana/images/cards/{Id.Entry.ToLowerInvariant()}.png";
+    public override string PortraitPath => $"res://Diana/images/cards/{GetType().Name.ToUpper()}.png";
 
     public override string BetaPortraitPath => PortraitPath;
 
     public override IEnumerable<string> AllPortraitPaths => [PortraitPath];
-
+    // public IEnumerable<CardModel> BasicArtCards = [new Angel(),new Pet(),new Qu(),new Soul()];
+    public static bool IsArtCard(CardModel card)
+    {
+        bool x = false;
+        if (card is AbaDianaCard dianaCard)
+        {
+            if (dianaCard.SpecialName.Equals("ART"))
+                x = true;
+        }
+        return x;
+    }
+    
+    public async Task CreateArt()
+    {
+        IEnumerable<CardModel> basicArtCards = ModelDb.CardPool<DianaCardPool>()
+            .GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint)
+            .Where(x =>
+            {
+                if (x is AbaDianaCard dianaCard)
+                {
+                    if (dianaCard.SpecialName.Equals("ART"))
+                    {
+                        return true;
+                    }
+                }
+                return false;
+            });
+        CardModel card = CardFactory.GetDistinctForCombat(Owner, basicArtCards, 1, Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
+        if (card == null)
+            return;
+        await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, Owner);
+    }
     public virtual async Task HeartToHeart()
     {
        await HeartToHeart(SpecialName);
@@ -45,6 +79,9 @@ public abstract class AbaDianaCard(
                 if (string.Equals(card.SpecialName, nameTag, StringComparison.OrdinalIgnoreCase))
                 {
                     CardPileAddResult cardPileAddResult = await CardPileCmd.Add(card, PileType.Hand);
+                    // 心连心，费用降低为1直到打出
+                    card.EnergyCost.SetUntilPlayed(1, true);
+                    
                     if (Owner.Creature.HasPower<WaltzPower>())
                     {
                         await CreatureCmd.GainBlock(Owner.Creature, Owner.Creature.GetPowerAmount<WaltzPower>(), ValueProp.Unpowered, (CardPlay) null, true);
@@ -77,13 +114,13 @@ public abstract class AbaDianaCard(
         await CommonActions.ApplySelf<KiraPower>(this, amount);
     }
     
-    public async Task ApplySelf<T>() where T : PowerModel
+    public async Task ApplySelf<T>(PlayerChoiceContext context) where T : PowerModel
     { 
-        await CommonActions.ApplySelf<T>(this, DynamicVars["DV"].BaseValue);
+        await CommonActions.ApplySelf<T>(context,this, DynamicVars["DV"].BaseValue);
     }
-    public async Task ApplySelf<T>(decimal amount) where T : PowerModel
+    public async Task ApplySelf<T>(PlayerChoiceContext context,decimal amount) where T : PowerModel
     { 
-        await CommonActions.ApplySelf<T>(this, amount);
+        await CommonActions.ApplySelf<T>(context,this, amount);
     }
 
     public async Task<Decimal> GainBlock(CardPlay play)

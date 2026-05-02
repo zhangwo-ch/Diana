@@ -1,4 +1,5 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+﻿using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -31,13 +32,13 @@ public class Boom() : AbaDianaCard(2, CardType.Attack,
         CardPlay play)
     {
         await DamageEnemy(play,choiceContext);
-        await ApplySelf<VulnerablePower>();
-        await ApplySelf<WeakPower>();
+        await ApplySelf<VulnerablePower>(choiceContext);
+        await ApplySelf<WeakPower>(choiceContext);
         int amount = DynamicVars["DV"].IntValue;
         foreach (Creature enemy in CombatState.HittableEnemies)
         {
-            WeakPower weakPower = await PowerCmd.Apply<WeakPower>(enemy, amount, Owner.Creature, this);
-            VulnerablePower vulnerablePower = await PowerCmd.Apply<VulnerablePower>(enemy, amount, Owner.Creature, this);
+            await CommonActions.Apply<WeakPower>(enemy, this,amount);
+            await CommonActions.Apply<VulnerablePower>(enemy, this,amount);
         }
     }
 

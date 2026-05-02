@@ -22,7 +22,7 @@ public class Baby() : AbaDianaCard(3, CardType.Power,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await ApplySelf<BabyPower>();
+        await ApplySelf<BabyPower>(choiceContext);
     }
 
     protected override void OnUpgrade()

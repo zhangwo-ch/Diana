@@ -20,7 +20,7 @@ public class Waltz() : AbaDianaCard(1, CardType.Power,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await ApplySelf<WaltzPower>();
+        await ApplySelf<WaltzPower>(choiceContext);
     }
 
     protected override void OnUpgrade()

@@ -8,9 +8,21 @@
         <DefaultItemExcludes>packages\**</DefaultItemExcludes>
         <!-- 改成你的杀戮尖塔2目录 -->
         <Sts2Dir>D:\Steam\steamapps\common\Slay the Spire 2</Sts2Dir>
+        <Sts2Path>D:\Steam\steamapps\common\Slay the Spire 2</Sts2Path>
         <Sts2DataDir>$(Sts2Dir)\data_sts2_windows_x86_64</Sts2DataDir>
     </PropertyGroup>
 
+    <!-- 新增 -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+        <Optimize>false</Optimize>
+        <DebugType>portable</DebugType>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <Optimize>true</Optimize>
+        <DebugType>none</DebugType>
+        <PathMap>$(AppOutputBase)=.\</PathMap>
+    </PropertyGroup>
+    
     <ItemGroup>
         <Reference Include="0Harmony">
             <HintPath>$(Sts2DataDir)/0Harmony.dll</HintPath>
@@ -20,13 +32,13 @@
             <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
             <Private>false</Private>
         </Reference>
-        <Reference Include="BaseLib">
-            <HintPath>$(Sts2Dir)\mods\BaseLib.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-
-<!--        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="*"/>-->
+<!--        <Reference Include="BaseLib">-->
+<!--            <HintPath>$(Sts2Dir)\mods\BaseLib.dll</HintPath>-->
+<!--            <Private>false</Private>-->
+<!--        </Reference>-->
+        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.0.9"/>
         <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="*"/>
+<!--        <PackageReference Include="FuYnAloft.Sts2.MinionLib" Version="0.3.4" />-->
         <AdditionalFiles Include="Diana\localization\**\*.json"/>
     </ItemGroup>
 
@@ -58,31 +70,48 @@
       <Content Include="Scripts\Powers\NewFile1.txt" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Diana\images\powers\PetPowers\" />
+      <Folder Include="Scripts\Cards\ArtCards\Basic\" />
+    </ItemGroup>
+
     <!-- 自动复制 dll 和 json -->
     <Target Name="Copy Mod" AfterTargets="PostBuildEvent">
         <Message Text="Copying mod to Slay the Spire 2 mods folder..." Importance="high" />
         <MakeDir Directories="$(Sts2Dir)\mods\" />
         <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Sts2Dir)\mods\$(MSBuildProjectName)\" />
         <Copy SourceFiles="$(MSBuildProjectName).json" DestinationFolder="$(Sts2Dir)/mods/$(MSBuildProjectName)/" />
+        
     </Target>
+    
 <!--    <Target Name="CopyToModsFolderOnBuild" AfterTargets="PostBuildEvent">-->
-<!--        <Message Text="Copying .dll to mods folder." Importance="high"/>-->
-<!--        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Sts2Path)\mods\"/>-->
 <!--        <Message Text="Copying BaseLib to mods folder." Importance="high"/>-->
 <!--        <ItemGroup>-->
 <!--            <BaseLibFiles Include="packages/alchyr.sts2.baselib/**/lib/**/BaseLib.dll;packages/alchyr.sts2.baselib/**/Content/BaseLib.pck"/>-->
 <!--        </ItemGroup>-->
 <!--        <Copy SourceFiles="@(BaseLibFiles)" DestinationFolder="$(Sts2Path)\mods\"/>-->
 <!--    </Target>-->
+    
+<!--    <Target Name="CopyToModsFolderOnBuild" AfterTargets="PostBuildEvent">-->
 
-    <Target Name="GodotPublish" AfterTargets="Publish" Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'">
-        <Message Text="Exporting Godot .pck to mods folder" Importance="high"/>
-        <Exec Command="&quot;$(GodotPath)&quot; --headless --export-pack &quot;Windows Desktop&quot; &quot;$(Sts2Path)/mods/$(MSBuildProjectName).pck&quot;"
-              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"
-              ContinueOnError="WarnAndContinue"/>
-    </Target>
+<!--        <Message Text="Copying MinionMod to mods folder." Importance="high"/>-->
+<!--        <ItemGroup>-->
+<!--            <MinionModFiles Include="packages/fuynaloft.sts2.minionlib/**/lib/**/MinionLib.dll;"/>-->
+<!--        </ItemGroup>-->
+<!--        <Copy SourceFiles="@(MinionModFiles)" DestinationFolder="$(Sts2Path)\mods\MinionMod\"/>-->
+<!--    </Target>-->
+    
+<!--    <Target Name="GodotPublish" AfterTargets="Publish" Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'">-->
+<!--        <Message Text="Exporting Godot .pck to mods folder" Importance="high"/>-->
+<!--        <Exec Command="&quot;$(GodotPath)&quot; &#45;&#45;headless &#45;&#45;export-pack &quot;Windows Desktop&quot; &quot;$(Sts2Path)/mods/$(MSBuildProjectName).pck&quot;"-->
+<!--              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"-->
+<!--              ContinueOnError="WarnAndContinue"/>-->
+<!--    </Target>-->
 
-    <Target Name="GodotPublishSkipped" AfterTargets="Publish" Condition="'$(GodotPath)' == '' or !Exists('$(GodotPath)')">
-        <Message Text="Skipping Godot .pck export because GodotPath is not configured." Importance="high"/>
-    </Target>
+<!--    <Target Name="GodotPublishSkipped" AfterTargets="Publish" Condition="'$(GodotPath)' == '' or !Exists('$(GodotPath)')">-->
+<!--        <Message Text="Skipping Godot .pck export because GodotPath is not configured." Importance="high"/>-->
+<!--    </Target>-->
+<!--    -->
+    
+    
 </Project>

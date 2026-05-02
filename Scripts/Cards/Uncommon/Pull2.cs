@@ -26,7 +26,7 @@ public class Pull2() : AbaDianaCard(1, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await ApplySelf<ConfidencePower>();
+        await ApplySelf<ConfidencePower>(choiceContext);
         await HeartToHeart();
     }
 

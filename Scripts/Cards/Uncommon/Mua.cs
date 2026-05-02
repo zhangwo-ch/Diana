@@ -1,7 +1,9 @@
-﻿using Diana.Scripts.KeyWords;
+﻿using BaseLib.Utils;
+using Diana.Scripts.KeyWords;
 using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -29,8 +31,12 @@ public class Mua() : AbaDianaCard(1, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await PowerCmd.Apply<LovedPower>(CombatState.HittableEnemies, DynamicVars["DV"].BaseValue,Owner.Creature,this);
-        await PowerCmd.Apply<MuaPower>(CombatState.HittableEnemies, 1,Owner.Creature,this);
+        Mua cardSource = this;
+        foreach (Creature hittableEnemy in (IEnumerable<Creature>)CombatState.HittableEnemies)
+        {
+            await CommonActions.Apply<LovedPower>(hittableEnemy, this,DynamicVars["DV"].BaseValue);
+            await CommonActions.Apply<MuaPower>(hittableEnemy, this,1);
+        }
     }
 
     protected override void OnUpgrade()

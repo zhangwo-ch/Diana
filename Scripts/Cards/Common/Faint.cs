@@ -27,7 +27,7 @@ public class Faint() : AbaDianaCard(1, CardType.Skill,
         CardPlay play)
     {
         await GainBlock(play);
-        await ApplySelf<EscapePower>();
+        await ApplySelf<EscapePower>(choiceContext);
     }
 
     protected override void OnUpgrade()

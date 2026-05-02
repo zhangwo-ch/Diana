@@ -25,7 +25,7 @@ public class Cloud() : AbaDianaCard(2, CardType.Skill,
         CardPlay play)
     {
         Decimal amount =  await GainBlock(play);
-        await PowerCmd.Apply<BlockNextTurnPower>(Owner.Creature, amount, Owner.Creature, (CardModel) this);
+        await CommonActions.ApplySelf<BlockNextTurnPower>(this, amount);
         await CommonActions.Apply<LovedPower>(play.Target, this,DynamicVars["DV"].BaseValue);
     }
 

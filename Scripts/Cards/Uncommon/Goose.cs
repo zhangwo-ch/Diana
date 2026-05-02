@@ -24,7 +24,7 @@ public class Goose() : AbaDianaCard(2, CardType.Attack,
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        await ApplySelf<EscapePower>();
+        await ApplySelf<EscapePower>(choiceContext);
     }
 
     protected override void OnUpgrade()

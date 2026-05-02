@@ -61,7 +61,7 @@ public class Diana : PlaceholderCharacterModel
 
     // 人物选择图标-锁定状态。
     public override string CustomCharacterSelectLockedIconPath =>
-        "res://Diana/images/diana/char_select_diana_locked.png";
+        "res://Diana/scenes/diana/char_select_locked.png";
 
     // 人物选择过渡动画。
     // public override string CustomCharacterSelectTransitionPath => "res://materials/transitions/ironclad_transition_mat.tres";

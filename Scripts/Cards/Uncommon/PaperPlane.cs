@@ -38,7 +38,7 @@ public class PaperPlane() : AbaDianaCard(1, CardType.Skill,
         if (card != null)
             await CardCmd.Exhaust(choiceContext, card);
         
-        await ApplySelf<ConfidencePower>();
+        await ApplySelf<ConfidencePower>(choiceContext);
     }
 
     protected override void OnUpgrade()

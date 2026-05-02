@@ -64,5 +64,37 @@
   
   "DIANA-BABY_POWER.description": "",
   "DIANA-BABY_POWER.smartDescription": "",
-  "DIANA-BABY_POWER.title": "宝宝然"
+  "DIANA-BABY_POWER.title": "宝宝然",
+
+  "DIANA-ATTACK_POWER.description": "",
+  "DIANA-ATTACK_POWER.smartDescription": "",
+  "DIANA-ATTACK_POWER.title": "AttackPower",
+
+  "DIANA-BLOCK_POWER.description": "",
+  "DIANA-BLOCK_POWER.smartDescription": "",
+  "DIANA-BLOCK_POWER.title": "BlockPower",
+
+  "DIANA-PET_ATTACK_POINT.description": "",
+  "DIANA-PET_ATTACK_POINT.smartDescription": "",
+  "DIANA-PET_ATTACK_POINT.title": "行动点",
+
+  "DIANA-PET_ATTACKER_POWER.description": "",
+  "DIANA-PET_ATTACKER_POWER.smartDescription": "",
+  "DIANA-PET_ATTACKER_POWER.title": "攻击者能力",
+
+  "DIANA-INSPIRATION_POWER.description": "",
+  "DIANA-INSPIRATION_POWER.smartDescription": "双发",
+  "DIANA-INSPIRATION_POWER.title": "灵感",
+
+  "DIANA-NEXT_TURN_DRAW_POWER.description": "",
+  "DIANA-NEXT_TURN_DRAW_POWER.smartDescription": "下回合开始时",
+  "DIANA-NEXT_TURN_DRAW_POWER.title": "NextTurnDrawPower",
+
+  "DIANA-NEXT_TURN_REPEAT_POWER.description": "",
+  "DIANA-NEXT_TURN_REPEAT_POWER.smartDescription": "",
+  "DIANA-NEXT_TURN_REPEAT_POWER.title": "NextTurnRepeatPower",
+
+  "DIANA-PREPARE_POWER.description": "",
+  "DIANA-PREPARE_POWER.smartDescription": "0C",
+  "DIANA-PREPARE_POWER.title": "PreparePower"
 }

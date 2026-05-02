@@ -20,7 +20,7 @@ public class Infatuate() : AbaDianaCard(2, CardType.Power,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await ApplySelf<InfatuatePower>();
+        await ApplySelf<InfatuatePower>(choiceContext);
     }
 
     protected override void OnUpgrade()

@@ -19,7 +19,7 @@ public class Stage() : AbaDianaCard(1, CardType.Power,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await ApplySelf<StagePower>();
+        await ApplySelf<StagePower>(choiceContext);
     }
 
     protected override void OnUpgrade()

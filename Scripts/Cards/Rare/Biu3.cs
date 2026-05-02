@@ -20,7 +20,7 @@ public class Biu3() : AbaDianaCard(1, CardType.Skill,
         CardPlay play)
     {
         await HeartToHeart(SpecialName);
-        await ApplySelf<BiuPower>();
+        await ApplySelf<BiuPower>(choiceContext);
     }
 
     protected override void OnUpgrade()
