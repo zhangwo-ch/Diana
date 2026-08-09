@@ -18,7 +18,7 @@ public class C4Power : DianaPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override bool IsInstanced => true;
+    public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(18M, ValueProp.Unpowered)];
     public void SetDamage(Decimal damage)
@@ -26,7 +26,7 @@ public class C4Power : DianaPower
         this.AssertMutable();
         this.DynamicVars.Damage.BaseValue = damage;
     }
-    public override async Task BeforeTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
+    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         C4Power power = this;
         if (side != power.Owner.Side)

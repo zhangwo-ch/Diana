@@ -15,6 +15,7 @@ public class Shadow() : AbaDianaCard(5, CardType.Power,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new("DV", 10),
+        new EnergyVar(1)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
         [CardKeyword.Retain];
@@ -30,7 +31,7 @@ public class Shadow() : AbaDianaCard(5, CardType.Power,
         UpgradeDefaultValue(4);
     }
 
-    public override  Task AfterTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
+    public override  Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (side != Owner.Creature.Side)
             return Task.CompletedTask;

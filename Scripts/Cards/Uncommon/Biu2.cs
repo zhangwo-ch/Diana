@@ -18,12 +18,12 @@ public class Biu2() : AbaDianaCard(1, CardType.Skill,
             new ("DV",5)
         ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Heart,MyKeywords.Faith];
+        [MyKeywords.Heart,];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.Apply<DisturbPower>(play.Target, this, DynamicVars["DV"].BaseValue);
+        await CommonActions.Apply<DisturbPower>(choiceContext,play.Target, this, DynamicVars["DV"].BaseValue);
         await HeartToHeart(SpecialName);
     }
 

@@ -19,7 +19,7 @@ public class Can() : AbaDianaCard(1, CardType.Skill,
         new CardsVar(1)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith];
+        [];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
         HoverTipFactory.FromPower<DisturbPower>(),
@@ -29,7 +29,7 @@ public class Can() : AbaDianaCard(1, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.Apply<DisturbPower>(play.Target, this, Owner.Creature.GetPowerAmount<KiraPower>());
+        await CommonActions.Apply<DisturbPower>(choiceContext,play.Target, this, Owner.Creature.GetPowerAmount<KiraPower>());
         await Draw(choiceContext);
     }
 

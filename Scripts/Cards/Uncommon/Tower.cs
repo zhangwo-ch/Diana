@@ -27,7 +27,7 @@ public class Tower() : AbaDianaCard(1, CardType.Skill,
         CardPlay play)
     {
         await CommonActions.Draw(this,choiceContext);
-        await CommonActions.ApplySelf<DrawCardsNextTurnPower>(this, CountOfKira());
+        await CommonActions.ApplySelf<DrawCardsNextTurnPower>(choiceContext,this, CountOfKira());
     }
 
     protected override void OnUpgrade()

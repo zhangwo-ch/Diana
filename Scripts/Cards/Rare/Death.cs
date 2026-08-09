@@ -19,7 +19,7 @@ public class Death() : AbaDianaCard(1, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.Apply<DeathPower>(play.Target,this,DynamicVars["DV"].BaseValue);
+        await CommonActions.Apply<DeathPower>(choiceContext,play.Target,this,DynamicVars["DV"].BaseValue);
     }
 
     protected override void OnUpgrade()

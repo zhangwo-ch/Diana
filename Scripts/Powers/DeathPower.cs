@@ -26,10 +26,11 @@ public class DeathPower : DianaPower
         if (!this.GetInternalData<Data>().amountsForPlayedCards.Remove(cardPlay.Card, out amount))
             return;
         this.Flash();
-        IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(context, this.Owner, (Decimal) amount, ValueProp.Unblockable | ValueProp.Unpowered, (Creature) null, (CardModel) null);
+        //TODO
+        // IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(context, this.Owner, (Decimal) amount, ValueProp.Unblockable | ValueProp.Unpowered, (Creature) null, (CardModel) null);
     }
 
-    public override async Task AfterTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         await PowerCmd.Remove((PowerModel) this);
     }

@@ -17,14 +17,12 @@ public class Fire() : AbaDianaCard(1, CardType.Attack,
     [
         new DamageVar(9, ValueProp.Move),
         new PowerVar<VulnerablePower>(1),
-        new ("Kira",1)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
         [];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
         HoverTipFactory.FromPower<VulnerablePower>(),
-        HoverTipFactory.FromPower<KiraPower>(),
     ];
 
     protected override async Task OnPlay(
@@ -32,12 +30,12 @@ public class Fire() : AbaDianaCard(1, CardType.Attack,
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        await CommonActions.Apply<VulnerablePower>(play.Target,this,DynamicVars.Vulnerable.BaseValue);
-        await CommonActions.ApplySelf<KiraPower>(this, DynamicVars["Kira"].BaseValue);
+        await CommonActions.Apply<VulnerablePower>(choiceContext,play.Target, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Damage.UpgradeValueBy(1);
+        DynamicVars.Vulnerable.UpgradeValueBy(1);
     }
 }

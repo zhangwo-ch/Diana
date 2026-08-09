@@ -1,0 +1,31 @@
+﻿using Diana.Scripts.Powers.DrawPower;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
+
+namespace Diana.Scripts.Cards.ArtCards.Common;
+
+public class Bad() : AbaDianaCard(1, CardType.Skill,
+    CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new ("DV",2)
+    ];
+
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay play)
+    {
+        await ApplySelf<InspirationPower>(choiceContext);
+        // 伤害，或者一张牌放入弃牌堆
+        await ApplySelf<EnergyNextTurnPower>(choiceContext, 1);
+    }
+
+    protected override void OnUpgrade()
+    {
+
+    }
+}

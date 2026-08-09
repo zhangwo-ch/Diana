@@ -12,12 +12,11 @@ namespace Diana.Scripts.Cards.Uncommon;
 
 
 public class Cloud() : AbaDianaCard(2, CardType.Skill,
-    CardRarity.Uncommon, TargetType.AnyEnemy)
+    CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new BlockVar(10,ValueProp.Move),
-        new("DV",1),
     ];
 
     protected override async Task OnPlay(
@@ -25,13 +24,11 @@ public class Cloud() : AbaDianaCard(2, CardType.Skill,
         CardPlay play)
     {
         Decimal amount =  await GainBlock(play);
-        await CommonActions.ApplySelf<BlockNextTurnPower>(this, amount);
-        await CommonActions.Apply<LovedPower>(play.Target, this,DynamicVars["DV"].BaseValue);
+        await CommonActions.ApplySelf<BlockNextTurnPower>(choiceContext,this, amount);
     }
 
     protected override void OnUpgrade()
     {
         UpgradeBlockValue(2);
-        UpgradeDefaultValue(1);
     }
 }

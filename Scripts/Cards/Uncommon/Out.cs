@@ -14,7 +14,7 @@ namespace Diana.Scripts.Cards.Uncommon;
 public class Out() : AbaDianaCard(2, CardType.Attack,
     CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    // Warning  缺失！！
+    //TODO Warning  缺失！！
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new CalculationBaseVar(18),
@@ -33,7 +33,8 @@ public class Out() : AbaDianaCard(2, CardType.Attack,
         CardPlay play)
     {
         ArgumentNullException.ThrowIfNull((object) play.Target, "cardPlay.Target");
-        await DamageCmd.Attack(DynamicVars.CalculatedDamage).FromCard((CardModel) this).Targeting(play.Target).WithHitFx("vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
+        // TODO 动态伤害
+        // await DamageCmd.Attack(DynamicVars.CalculatedDamage).FromCard((CardModel) this).Targeting(play.Target).WithHitFx("vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
         await PowerCmd.Remove<LovedPower>(play.Target);
     }
 

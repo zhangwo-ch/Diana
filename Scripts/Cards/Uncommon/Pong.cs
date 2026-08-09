@@ -13,31 +13,26 @@ namespace Diana.Scripts.Cards.Uncommon;
 public class Pong() : AbaDianaCard(2, CardType.Attack,
     CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-  public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(16, ValueProp.Move),
-        new BlockVar(5,ValueProp.Move)
+        new DamageVar(12, ValueProp.Move),
+        new PowerVar<DisturbPower>(6),
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
-        HoverTipFactory.FromPower<KiraPower>(),
+        
     ];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
         await DamageEnemy(play, choiceContext);
-        await GainBlock(play);
-        for (var i = 0; i < CountOfKira(); i++)
-        {
-            Decimal num = await GainBlock(play);
-        }
+        await CommonActions.Apply<DisturbPower>(choiceContext, play.Target, this);
     }
 
     protected override void OnUpgrade()
     {
-        UpgradeDamageValue(4);
-        UpgradeBlockValue(1);
+        UpgradeDamageValue(2);
+        DynamicVars["DisturbPower"].UpgradeValueBy(2);
     }
 }

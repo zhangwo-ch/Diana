@@ -19,14 +19,14 @@ public class Sleep() : AbaDianaCard(2, CardType.Skill,
         new EnergyVar(2)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith];
+        [];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
         await CommonActions.CardBlock(this, play);
-        await CommonActions.ApplySelf<EnergyNextTurnPower>(this, DynamicVars.Energy.BaseValue);
-        await CommonActions.ApplySelf<DrawCardsNextTurnPower>(this,DynamicVars.Cards.BaseValue);
+        await CommonActions.ApplySelf<EnergyNextTurnPower>(choiceContext,this, DynamicVars.Energy.BaseValue);
+        await CommonActions.ApplySelf<DrawCardsNextTurnPower>(choiceContext,this,DynamicVars.Cards.BaseValue);
     }
 
     protected override void OnUpgrade()

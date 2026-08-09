@@ -26,7 +26,7 @@ public class StagePower : DianaPower
         int amount;
         if (cardPlay.Card.Owner.Creature != Owner || !GetInternalData<StagePower.Data>().amountsForPlayedCards.Remove(cardPlay.Card, out amount) || amount <= 0)
             return;
-        await CommonActions.Apply<KiraPower>(Owner, null, 3);
+        await CommonActions.Apply<KiraPower>(context,Owner, null, 3);
     }
     private class Data
     {

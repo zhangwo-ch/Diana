@@ -1,4 +1,5 @@
-﻿using MegaCrit.Sts2.Core.Combat;
+﻿using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -24,31 +25,29 @@ public class DisturbPower : DianaPower
     //     IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), power.Owner, power.Amount, ValueProp.Unpowered, null, null);
     //     await PowerCmd.Decrement(power);
     // }
-
-    // public int CalculateTotalDamageNextTurn()
+    // public override async Task BeforeAttack(AttackCommand command)
     // {
-    //     Decimal totalDamageNextTurn = 0M;
-    //     int num1 = Math.Min(this.Amount, this.TriggerCount);
-    //     for (int index = 0; index < num1; ++index)
+    //     if (command.Attacker == Owner)
     //     {
-    //         Decimal num2 = Hook.ModifyDamage(this.Owner.CombatState.RunState, this.Owner.CombatState, this.Owner, (Creature) null, (Decimal) (this.Amount - index), ValueProp.Unblockable | ValueProp.Unpowered, (CardModel) null, ModifyDamageHookType.All, CardPreviewMode.None, out IEnumerable<AbstractModel> _);
-    //         totalDamageNextTurn += num2;
+    //         await CreatureCmd.GainBlock(Applier, (Decimal) Amount, ValueProp.Unpowered, (CardPlay) null, true);
+    //         await PowerCmd.ModifyAmount(new ThrowingPlayerChoiceContext(), this, -(Amount + 1) / 2, null,null);
     //     }
-    //     return (int) totalDamageNextTurn;
     // }
-    public override async Task BeforeTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
-    {
-        DisturbPower power = this;
-        if (side != power.Owner.Side)
-            return;
-        IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), power.Owner, (Decimal) power.Amount, ValueProp.Unblockable | ValueProp.Unpowered, (Creature) null, (CardModel) null);
-    }
 
-    // public override async Task AfterSideTurnStart(CombatSide side, CombatState combatState)
+    // public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     // {
     //     DisturbPower power = this;
     //     if (side != power.Owner.Side)
     //         return;
     //     IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), power.Owner, (Decimal) power.Amount, ValueProp.Unblockable | ValueProp.Unpowered, (Creature) null, (CardModel) null);
     // }
+
+    public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+    {
+        DisturbPower power = this;
+        if (side != power.Owner.Side)
+            return;
+        await CreatureCmd.GainBlock(Applier, (Decimal) Amount, ValueProp.Unpowered, (CardPlay) null);
+        await PowerCmd.ModifyAmount(new ThrowingPlayerChoiceContext(), this, -(Amount + 1) / 2, null,null);
+    }
 }

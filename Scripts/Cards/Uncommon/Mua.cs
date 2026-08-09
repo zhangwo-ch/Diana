@@ -21,7 +21,7 @@ public class Mua() : AbaDianaCard(1, CardType.Skill,
         new ("DV", 1)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [CardKeyword.Exhaust,MyKeywords.Faith];
+        [CardKeyword.Exhaust];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
         HoverTipFactory.FromPower<LovedPower>(),
@@ -34,8 +34,8 @@ public class Mua() : AbaDianaCard(1, CardType.Skill,
         Mua cardSource = this;
         foreach (Creature hittableEnemy in (IEnumerable<Creature>)CombatState.HittableEnemies)
         {
-            await CommonActions.Apply<LovedPower>(hittableEnemy, this,DynamicVars["DV"].BaseValue);
-            await CommonActions.Apply<MuaPower>(hittableEnemy, this,1);
+            await CommonActions.Apply<LovedPower>(choiceContext,hittableEnemy, this,DynamicVars["DV"].BaseValue);
+            await CommonActions.Apply<MuaPower>(choiceContext,hittableEnemy, this,1);
         }
     }
 

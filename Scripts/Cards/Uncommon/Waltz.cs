@@ -15,7 +15,7 @@ public class Waltz() : AbaDianaCard(1, CardType.Power,
         new ("DV", 3)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith];
+        [];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)

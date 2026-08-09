@@ -16,11 +16,11 @@ public class HeartToYou() : AbaDianaCard(0, CardType.Skill,
     
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new ("DV",2),
-        new BlockVar(2,ValueProp.Move)
+        new PowerVar<KiraPower>(2),
+        new BlockVar(3,ValueProp.Move)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith];
+        [];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
         HoverTipFactory.FromPower<KiraPower>(),
@@ -29,14 +29,13 @@ public class HeartToYou() : AbaDianaCard(0, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.ApplySelf<KiraPower>(this, DynamicVars["DV"].BaseValue);
-        // await ApplySelf<KiraPower>();
+        await CommonActions.ApplySelf<KiraPower>(choiceContext, this);
         await GainBlock(play);
     }
 
     protected override void OnUpgrade()
     {
-        UpgradeDefaultValue(1);
-        UpgradeBlockValue(1);
+        DynamicVars["KiraPower"].UpgradeValueBy(1);
+        UpgradeBlockValue(2);
     }
 }

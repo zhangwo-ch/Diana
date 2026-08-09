@@ -14,10 +14,10 @@ public class Pull2() : AbaDianaCard(1, CardType.Skill,
     public override string SpecialName => "PULL";
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new ("DV", 5)
+        new ("DV", 4)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith,MyKeywords.Heart];
+        [MyKeywords.Heart];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
         HoverTipFactory.FromPower<ConfidencePower>(),

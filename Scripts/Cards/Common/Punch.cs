@@ -28,7 +28,7 @@ public class Punch() : AbaDianaCard(0, CardType.Attack,
         CardPlay play)
     {
         await CommonActions.CardAttack(this,play).Execute(choiceContext);
-        await CommonActions.Apply<VulnerablePower>(play.Target,this,DynamicVars.Vulnerable.BaseValue);
+        await CommonActions.Apply<VulnerablePower>(choiceContext,play.Target,this,DynamicVars.Vulnerable.BaseValue);
     }
 
     protected override void OnUpgrade()

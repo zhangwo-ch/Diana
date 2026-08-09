@@ -16,7 +16,7 @@ public class InfatuatePower : DianaPower
     {
         if (applier != Owner || !(power is LovedPower))
             return base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
-        CommonActions.Apply<DisturbPower>(power.Target,cardSource,Amount);
+        CommonActions.Apply<DisturbPower>(choiceContext,power.Target,cardSource,Amount);
         return base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
     }
     

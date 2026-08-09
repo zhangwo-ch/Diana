@@ -22,14 +22,14 @@ public class EscapePower:DianaPower
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource, CardPlay? cardPlay)
     {
         // Only boost powered card attacks from the owner
         bool isPoweredAttack = props.HasFlag(ValueProp.Move) && !props.HasFlag(ValueProp.Unpowered);
         if (dealer == Owner && isPoweredAttack)
         {
             // Each stack red 5% damage
-            return 1m - (Amount * 0.05m);
+            return Amount>=20?0: 1m - (Amount * 0.05m);
         }
 
         return 1m;

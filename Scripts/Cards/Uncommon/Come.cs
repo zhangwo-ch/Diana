@@ -30,7 +30,7 @@ public class Come() : AbaDianaCard(1, CardType.Skill,
         // await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         // Decimal num = await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
         await GainBlock(play);
-        await CommonActions.Apply<DisturbPower>(play.Target, this, DynamicVars["DV"].BaseValue);
+        await CommonActions.Apply<DisturbPower>(choiceContext,play.Target, this, DynamicVars["DV"].BaseValue);
     }
 
     protected override void OnUpgrade()

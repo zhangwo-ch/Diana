@@ -25,6 +25,7 @@ public class Diana : PlaceholderCharacterModel
     // 初始血量
     public override int StartingHp => 75;
 
+    // 地图上的角色标记图标、表情轮盘上的角色头像
     public override string CustomMapMarkerPath => "res://Diana/scenes/diana/map_marker.png";
     // 人物模型tscn路径。要自定义见下。
     public override string CustomVisualPath => "res://Diana/scenes/diana/diana.tscn";
@@ -37,13 +38,12 @@ public class Diana : PlaceholderCharacterModel
     
     // 人物头像2号。
     // public override string CustomIconPath => "res://scenes/ui/character_icons/ironclad_icon.tscn";
-    
     // 能量表盘tscn路径。要自定义见下。
     public override string CustomEnergyCounterPath => "res://Diana/scenes/diana_energy_counter.tscn";
     // 篝火休息动画。
-    // public override string CustomRestSiteAnimPath => "res://scenes/rest_site/characters/ironclad_rest_site.tscn";
+    public override string CustomRestSiteAnimPath => "res://Diana/scenes/diana/rest.tscn";
     // 商店人物动画。
-    // public override string CustomMerchantAnimPath => "res://scenes/merchant/characters/ironclad_merchant.tscn";
+    public override string CustomMerchantAnimPath => "res://Diana/scenes/diana/merchant.tscn";
     // 多人模式-手指。
     // public override string CustomArmPointingTexturePath => null;
     // 多人模式剪刀石头布-石头。
@@ -65,8 +65,6 @@ public class Diana : PlaceholderCharacterModel
 
     // 人物选择过渡动画。
     // public override string CustomCharacterSelectTransitionPath => "res://materials/transitions/ironclad_transition_mat.tres";
-    // 地图上的角色标记图标、表情轮盘上的角色头像
-    // public override string CustomMapMarkerPath => null;
     // 攻击音效
     // public override string CustomAttackSfx => null;
     // 施法音效

@@ -8,13 +8,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Diana.Scripts.Cards.Common;
 
 
-public class Faint() : AbaDianaCard(1, CardType.Skill,
+public class Faint() : AbaDianaCard(0, CardType.Skill,
     CardRarity.Common, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new BlockVar(11, ValueProp.Move),
-        new("DV",2)
+        new BlockVar(7, ValueProp.Move),
+        new("DV",3)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
         [];
@@ -32,7 +32,7 @@ public class Faint() : AbaDianaCard(1, CardType.Skill,
 
     protected override void OnUpgrade()
     {
-        UpgradeBlockValue(3);
+        UpgradeBlockValue(2);
         UpgradeDefaultValue(-1);
     }
 }

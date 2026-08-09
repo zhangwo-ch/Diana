@@ -15,7 +15,7 @@ public class Infatuate() : AbaDianaCard(2, CardType.Power,
         new ("DV", 2)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith];
+        [];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)

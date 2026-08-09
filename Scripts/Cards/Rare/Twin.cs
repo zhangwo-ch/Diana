@@ -23,7 +23,7 @@ public class Twin() : AbaDianaCard(1, CardType.Skill,
         new("Kira", 2)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith,CardKeyword.Exhaust];
+        [CardKeyword.Exhaust];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
         HoverTipFactory.FromPower<EscapePower>(),
@@ -36,7 +36,7 @@ public class Twin() : AbaDianaCard(1, CardType.Skill,
         Twin cardSource = this;
         foreach (Creature hittableEnemy in (IEnumerable<Creature>)CombatState.HittableEnemies)
         {
-            await CommonActions.Apply<LovedPower>(hittableEnemy, this,-DynamicVars["DV"].BaseValue);
+            await CommonActions.Apply<LovedPower>(choiceContext,hittableEnemy, this,-DynamicVars["DV"].BaseValue);
         }
     }
 

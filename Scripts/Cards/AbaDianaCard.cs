@@ -34,20 +34,28 @@ public abstract class AbaDianaCard(
 
     public override IEnumerable<string> AllPortraitPaths => [PortraitPath];
     // public IEnumerable<CardModel> BasicArtCards = [new Angel(),new Pet(),new Qu(),new Soul()];
-    public static bool IsArtCard(CardModel card)
+
+    
+    public async Task<bool> TryUseInspire()
     {
-        bool x = false;
-        if (card is AbaDianaCard dianaCard)
+        var cards = PileType.Draw.GetPile(Owner).Cards.Where(x=>x is Insp).ToList();
+        var amount = cards.Count;
+        decimal dv = DynamicVars["INSPIRE"].BaseValue;
+        if (amount>dv)
         {
-            if (dianaCard.SpecialName.Equals("ART"))
-                x = true;
+            for (int i = 0; i < dv; i++)
+            {
+                await CardPileCmd.Add(cards[i], PileType.Discard);
+            }
+
+            return true;
         }
-        return x;
+        return false;
     }
     
     public async Task CreateArt()
     {
-        IEnumerable<CardModel> basicArtCards = ModelDb.CardPool<DianaCardPool>()
+        var basicArtCards = ModelDb.CardPool<DianaCardPool>()
             .GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint)
             .Where(x =>
             {
@@ -69,7 +77,7 @@ public abstract class AbaDianaCard(
     {
        await HeartToHeart(SpecialName);
     }
-    public virtual async Task HeartToHeart(string nameTag)
+    public virtual async Task<AbaDianaCard> HeartToHeart(string nameTag)
     {
         CardPile pile = PileType.Draw.GetPile(Owner);
         foreach (var cardModel in pile.Cards)
@@ -80,19 +88,20 @@ public abstract class AbaDianaCard(
                 {
                     CardPileAddResult cardPileAddResult = await CardPileCmd.Add(card, PileType.Hand);
                     // 心连心，费用降低为1直到打出
-                    card.EnergyCost.SetUntilPlayed(1, true);
+                    // card.EnergyCost.SetUntilPlayed(1, true);
                     
                     if (Owner.Creature.HasPower<WaltzPower>())
                     {
                         await CreatureCmd.GainBlock(Owner.Creature, Owner.Creature.GetPowerAmount<WaltzPower>(), ValueProp.Unpowered, (CardPlay) null, true);
                     }
-                    
-                    break;
+                    pile = null;
+                    return card;
                 }
             }
         }
 
         pile = null;
+        return null;
     }
     public int CountOfKira(int limit =10)
     {
@@ -159,7 +168,32 @@ public abstract class AbaDianaCard(
     {
         DynamicVars.Energy.UpgradeValueBy(amount);
     }
+
+    public async Task<bool> TryUseKira(PlayerChoiceContext choiceContext)
+    {
+        PowerModel power = Owner.Creature.GetPower<KiraPower>();
+        if (power is null)
+        {
+            return false;
+        }
+        if (power.Amount<3)
+        {
+            return false;
+        }
+        await PowerCmd.ModifyAmount(choiceContext,power,-3,Owner.Creature,this); 
+        return true;
+    }
     
     // EnergyCost.UpgradeBy(-1);
-    
+        
+    public static bool IsArtCard(CardModel card)
+    {
+        bool x = false;
+        if (card is AbaDianaCard dianaCard)
+        {
+            if (dianaCard.SpecialName.Equals("ART"))
+                x = true;
+        }
+        return x;
+    }
 }

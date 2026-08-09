@@ -18,13 +18,13 @@ public class DJ() : AbaDianaCard(1, CardType.Power,
         new PowerVar<DexterityPower>(1),
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith];
+        [];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.ApplySelf<StrengthPower>(this, DynamicVars.Strength.BaseValue);
-        await CommonActions.ApplySelf<DexterityPower>(this, DynamicVars.Dexterity.BaseValue);
+        await CommonActions.ApplySelf<StrengthPower>(choiceContext,this, DynamicVars.Strength.BaseValue);
+        await CommonActions.ApplySelf<DexterityPower>(choiceContext,this, DynamicVars.Dexterity.BaseValue);
     }
 
     protected override void OnUpgrade()

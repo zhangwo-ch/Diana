@@ -23,7 +23,7 @@ public class Who() : AbaDianaCard(1, CardType.Skill,
         CardPlay play)
     {
        int poweramount = play.Target.GetPowerAmount<StrengthPower>();
-       await CommonActions.Apply<DisturbPower>(play.Target,this,poweramount*DynamicVars["DV"].BaseValue);
+       await CommonActions.Apply<DisturbPower>(choiceContext,play.Target,this,poweramount*DynamicVars["DV"].BaseValue);
        await PowerCmd.Remove<StrengthPower>(play.Target);
     }
 

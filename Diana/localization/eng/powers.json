@@ -7,11 +7,11 @@
   "DIANA-ESCAPE_POWER.description": "造成的攻击伤害每层减少5%",
   
   "DIANA-LOVED_POWER.title": "着迷",
-  "DIANA-LOVED_POWER.smartDescription": "造成的攻击伤害减少25%/40%/50%，每层提高，最高3层，每回合结束降低3层",
-  "DIANA-LOVED_POWER.description" : "造成的攻击伤害减少25%/40%/50%，每层提高，最高3层，每回合结束降低3层",
+  "DIANA-LOVED_POWER.smartDescription": "造成的攻击伤害减少20%，每回合下降一层。如果层数大于5改为减少40%，但是层数会降低一半",
+  "DIANA-LOVED_POWER.description" : "造成的攻击伤害减少20%，每回合下降一层。如果层数大于5改为减少40%，但是层数会降低一半",
   
   "DIANA-KIRA_POWER.title": "闪耀",
-  "DIANA-KIRA_POWER.smartDescription": "每10层闪耀会提高一些卡牌的效果",
+  "DIANA-KIRA_POWER.smartDescription": "每8层触发额外效果，抽牌加费，自信，给予所有敌人5层着迷，获得额外回合",
   "DIANA-KIRA_POWER.description": "每10层闪耀会提高一些卡牌的效果",
   
   "DIANA-BIU_POWER.title": "BiuPower",
@@ -96,5 +96,37 @@
 
   "DIANA-PREPARE_POWER.description": "",
   "DIANA-PREPARE_POWER.smartDescription": "0C",
-  "DIANA-PREPARE_POWER.title": "PreparePower"
+  "DIANA-PREPARE_POWER.title": "PreparePower",
+
+  "DIANA-PROTECT_POWER.description": "",
+  "DIANA-PROTECT_POWER.smartDescription": "",
+  "DIANA-PROTECT_POWER.title": "保护",
+
+  "DIANA-EXHAUST_DRAW_INSP_POWER.description": "回合结束消耗抽牌堆所有灵魂",
+  "DIANA-EXHAUST_DRAW_INSP_POWER.smartDescription": "",
+  "DIANA-EXHAUST_DRAW_INSP_POWER.title": "然脑过载",
+
+  "DIANA-FOCUS_POWER.description": "",
+  "DIANA-FOCUS_POWER.smartDescription": "",
+  "DIANA-FOCUS_POWER.title": "已标记",
+
+  "DIANA-TRIED_POWER.description": "",
+  "DIANA-TRIED_POWER.smartDescription": "",
+  "DIANA-TRIED_POWER.title": "透支",
+
+  "DIANA-END_POWER.description": "打出演出牌后触发额外效果并结束回合",
+  "DIANA-END_POWER.smartDescription": "",
+  "DIANA-END_POWER.title": "落幕",
+
+  "DIANA-START_POWER.description": "下X张演出牌降低1费",
+  "DIANA-START_POWER.smartDescription": "",
+  "DIANA-START_POWER.title": "开幕",
+
+  "DIANA-ENCORE_POWER.description": "",
+  "DIANA-ENCORE_POWER.smartDescription": "",
+  "DIANA-ENCORE_POWER.title": "安可",
+
+  "DIANA-SUGAR_POWER.description": "",
+  "DIANA-SUGAR_POWER.smartDescription": "",
+  "DIANA-SUGAR_POWER.title": "嘉心糖"
 }

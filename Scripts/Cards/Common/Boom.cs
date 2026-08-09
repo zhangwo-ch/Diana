@@ -37,8 +37,8 @@ public class Boom() : AbaDianaCard(2, CardType.Attack,
         int amount = DynamicVars["DV"].IntValue;
         foreach (Creature enemy in CombatState.HittableEnemies)
         {
-            await CommonActions.Apply<WeakPower>(enemy, this,amount);
-            await CommonActions.Apply<VulnerablePower>(enemy, this,amount);
+            await CommonActions.Apply<WeakPower>(choiceContext,enemy, this,amount);
+            await CommonActions.Apply<VulnerablePower>(choiceContext,enemy, this,amount);
         }
     }
 

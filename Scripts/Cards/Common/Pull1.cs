@@ -1,4 +1,5 @@
-﻿using Diana.Scripts.KeyWords;
+﻿using BaseLib.Utils;
+using Diana.Scripts.KeyWords;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -16,13 +17,12 @@ public class Pull1() : AbaDianaCard(1, CardType.Skill,
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new BlockVar(9, ValueProp.Move)
+        new BlockVar(8, ValueProp.Move)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith,MyKeywords.Heart];
+        [MyKeywords.Heart];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
-        // HoverTipFactory.FromPower<KiraPower>(),
     ];
 
     protected override async Task OnPlay(
@@ -33,8 +33,16 @@ public class Pull1() : AbaDianaCard(1, CardType.Skill,
         await HeartToHeart(SpecialName);
     }
 
+    public async Task HeartToHeartAction(PlayerChoiceContext choiceContext,
+        CardPlay play)
+    {
+        await CommonActions.CardBlock(this,
+            new BlockVar(DynamicVars.Block.BaseValue / 2, ValueProp.Move), play);
+    }
+
+
     protected override void OnUpgrade()
     {
-        UpgradeBlockValue(3);
+        UpgradeBlockValue(2);
     }
 }

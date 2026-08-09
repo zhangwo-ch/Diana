@@ -22,7 +22,7 @@ public class Castle() : AbaDianaCard(1, CardType.Power,
         HoverTipFactory.FromPower<KiraPower>(),
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith];
+        [];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)

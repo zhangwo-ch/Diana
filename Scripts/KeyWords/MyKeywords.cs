@@ -9,9 +9,9 @@ public class MyKeywords
     [KeywordProperties(AutoKeywordPosition.Before)]
     public static CardKeyword Escape;
     
-    [CustomEnum("Faith")]
-    [KeywordProperties(AutoKeywordPosition.Before)]
-    public static CardKeyword Faith;
+    // [CustomEnum("Faith")]
+    // [KeywordProperties(AutoKeywordPosition.Before)]
+    // public static CardKeyword Faith;
     
     [CustomEnum("Disturb")]
     [KeywordProperties(AutoKeywordPosition.Before)]

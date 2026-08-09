@@ -21,18 +21,13 @@ public class Mean() : AbaDianaCard(1, CardType.Attack,
         [];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
-        HoverTipFactory.FromPower<KiraPower>(),
     ];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
         await DamageEnemy(play, choiceContext);
-        // await Draw(choiceContext);
-        for (int i = 0; i < CountOfKira(); i++)
-        {
-            await CardPileCmd.Draw(choiceContext, 1, Owner);
-        }
+
     }
 
     protected override void OnUpgrade()

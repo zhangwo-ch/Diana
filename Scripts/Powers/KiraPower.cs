@@ -1,6 +1,8 @@
 ﻿using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -13,6 +15,7 @@ public class KiraPower:DianaPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     protected override object InitInternalData() => (object) new Data();
+    protected bool ExtraTurn = false;
 
     public override Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier,
         CardModel? cardSource)
@@ -35,7 +38,7 @@ public class KiraPower:DianaPower
                 InvokeDisplayAmountChanged();
                 Flash();
                 
-                Task();
+                Task(choiceContext);
                 data.amount %= 8;
                 PowerCmd.ModifyAmount(choiceContext, this, data.amount, Owner, null);
             }
@@ -45,13 +48,26 @@ public class KiraPower:DianaPower
         
         return base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
     }
-   
-    private async void Task()
+
+    // public override bool ShouldTakeExtraTurn(Player player)
+    // {
+    //     return player == Owner.Player && ExtraTurn;
+    // }
+    //
+    // public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    // {
+    //     ExtraTurn = false;
+    // }
+
+    private async void Task(PlayerChoiceContext choiceContext)
     {
-        await CommonActions.Apply<ConfidencePower>(Owner, null, 3);
-        await CardPileCmd.Draw(new BlockingPlayerChoiceContext(), 2, Owner.Player);
+        // 给着迷如何
+        await CommonActions.Apply<ConfidencePower>(choiceContext, Owner, null, 3);
+        await CardPileCmd.Draw(choiceContext, 2, Owner.Player);
         await PlayerCmd.GainEnergy(1,Owner.Player);
+        // ExtraTurn = true;
     }
+    
     private class Data
     {
         public int amount;

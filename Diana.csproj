@@ -36,7 +36,7 @@
 <!--            <HintPath>$(Sts2Dir)\mods\BaseLib.dll</HintPath>-->
 <!--            <Private>false</Private>-->
 <!--        </Reference>-->
-        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.0.9"/>
+        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.0" />
         <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="*"/>
 <!--        <PackageReference Include="FuYnAloft.Sts2.MinionLib" Version="0.3.4" />-->
         <AdditionalFiles Include="Diana\localization\**\*.json"/>
@@ -72,7 +72,6 @@
 
     <ItemGroup>
       <Folder Include="Diana\images\powers\PetPowers\" />
-      <Folder Include="Scripts\Cards\ArtCards\Basic\" />
     </ItemGroup>
 
     <!-- 自动复制 dll 和 json -->

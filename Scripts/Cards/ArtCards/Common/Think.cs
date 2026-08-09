@@ -20,6 +20,7 @@ public class Think() : AbaDianaCard(2, CardType.Skill,
         CardPlay play)
     {
         await GainBlock(play);
+        
         await ApplySelf<InspirationPower>(choiceContext);
     }
 

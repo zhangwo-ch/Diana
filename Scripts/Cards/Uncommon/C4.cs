@@ -25,7 +25,7 @@ public class C4() : AbaDianaCard(1, CardType.Skill,
         CardPlay play)
     {
         // await ApplySelf<C4Power>();
-        (await CommonActions.Apply<C4Power>(Owner.Creature, this, DynamicVars["DV"].BaseValue)).SetDamage(DynamicVars.Damage.BaseValue);
+        (await CommonActions.Apply<C4Power>(choiceContext,Owner.Creature, this, DynamicVars["DV"].BaseValue)).SetDamage(DynamicVars.Damage.BaseValue);
     //     
     // (await PowerCmd.Apply<C4Power>
     //         (Owner.Creature, DynamicVars["DV"].BaseValue, Owner.Creature, (CardModel) this))

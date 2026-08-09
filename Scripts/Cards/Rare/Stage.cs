@@ -14,7 +14,7 @@ public class Stage() : AbaDianaCard(1, CardType.Power,
     protected override IEnumerable<DynamicVar> CanonicalVars => 
         [new ("DV", 1)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith];
+        [];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)

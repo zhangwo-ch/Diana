@@ -6,13 +6,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Diana.Scripts.Cards.ArtCards.Common;
 
-public class Prepare() : AbaDianaCard(2, CardType.Skill,
+public class Prepare() : AbaDianaCard(1, CardType.Skill,
     CardRarity.Common, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new BlockVar(9, ValueProp.Move),
-        new DynamicVar("DV",1)
+        new ("DV",1)
     ];
 
     protected override async Task OnPlay(

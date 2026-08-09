@@ -28,7 +28,7 @@ public class Enough() : AbaDianaCard(0, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.Apply<LovedPower>(play.Target, this,DynamicVars["DV"].BaseValue);
+        await CommonActions.Apply<LovedPower>(choiceContext,play.Target, this,DynamicVars["DV"].BaseValue);
     }
 
     protected override void OnUpgrade()

@@ -47,8 +47,8 @@ public class AttackPower : DianaPower
 
     private async void Task()
     {
-       await CreatureCmd.Damage(
-           new ThrowingPlayerChoiceContext(), Owner.CombatState.HittableEnemies, 4, ValueProp.Unpowered, Owner, null);
+       // await CreatureCmd.Damage(
+           // new ThrowingPlayerChoiceContext(), Owner.CombatState.HittableEnemies, 4, ValueProp.Unpowered, Owner, null);
     }
 
     private bool Judge(PowerModel power)

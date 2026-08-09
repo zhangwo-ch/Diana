@@ -23,7 +23,7 @@ public class Happy() : AbaDianaCard(1, CardType.Skill,
         HoverTipFactory.FromPower<ConfidencePower>(),
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith];
+        [];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -36,6 +36,6 @@ public class Happy() : AbaDianaCard(1, CardType.Skill,
     protected override void OnUpgrade()
     {
         UpgradeDefaultValue(1);
-        UpgradeEnergyValue(1);
+        // UpgradeEnergyValue(1);
     }
 }

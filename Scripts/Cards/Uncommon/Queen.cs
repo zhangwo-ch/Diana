@@ -22,7 +22,7 @@ public class Queen() : AbaDianaCard(1, CardType.Skill,
         HoverTipFactory.FromPower<ConfidencePower>(),
     ];        
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Faith];
+        [];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)

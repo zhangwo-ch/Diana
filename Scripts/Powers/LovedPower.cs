@@ -1,5 +1,6 @@
 ﻿using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -22,37 +23,32 @@ public class LovedPower :DianaPower
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource, CardPlay? cardPlay)
     {
         // Only boost powered card attacks from the owner
         bool isPoweredAttack = props.HasFlag(ValueProp.Move) && !props.HasFlag(ValueProp.Unpowered);
         if (dealer == Owner && isPoweredAttack)
         {
-            // Each stack red 5% damage
-            if (Amount==1)
+            if (Amount<=5)
             {
-                return 0.75M;
-            }
-            else if (Amount==2)
+                return 0.8M;
+            } else
             {
                 return 0.6M;
-            }
-            else
-            {
-                return 0.5M;
             }
         }
 
         return 1m;
     }
-    public override async Task AfterTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
+
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (!Owner.HasPower<MuaPower>())
         {
             LovedPower power = this;
             if (side != CombatSide.Enemy)
                 return;
-            await PowerCmd.ModifyAmount(choiceContext, power, -3M, null, null);
+            await PowerCmd.ModifyAmount(choiceContext, power,   Amount<=5? -1M: (Amount+1)/2, null, null);
         }
     }
 }

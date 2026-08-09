@@ -20,11 +20,11 @@ public class Kill() : AbaDianaCard(2, CardType.Power,
     {
         if (Owner.Creature.HasPower<KillPower>())
         {
-            await CommonActions.ApplySelf<KillPower>(this, DynamicVars["Kill"].BaseValue);
+            await CommonActions.ApplySelf<KillPower>(choiceContext,this, DynamicVars["Kill"].BaseValue);
         }
         else
         {
-            await CommonActions.ApplySelf<KillPower>(this, 2);
+            await CommonActions.ApplySelf<KillPower>(choiceContext,this, 2);
         }
     }
 
