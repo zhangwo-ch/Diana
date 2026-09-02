@@ -14,7 +14,7 @@ public class Faint() : AbaDianaCard(0, CardType.Skill,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new BlockVar(7, ValueProp.Move),
-        new("DV",3)
+        new("DV",1)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
         [];
@@ -32,7 +32,6 @@ public class Faint() : AbaDianaCard(0, CardType.Skill,
 
     protected override void OnUpgrade()
     {
-        UpgradeBlockValue(2);
-        UpgradeDefaultValue(-1);
+        UpgradeBlockValue(3);
     }
 }

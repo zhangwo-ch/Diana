@@ -1,4 +1,5 @@
-﻿using Diana.Scripts.Powers;
+﻿using BaseLib.Utils;
+using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -14,8 +15,8 @@ public class Mean() : AbaDianaCard(1, CardType.Attack,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(10, ValueProp.Move),
-        // new CardsVar(1)
+        new DamageVar(6, ValueProp.Move),
+        new ("DV",4)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
         [];
@@ -27,11 +28,12 @@ public class Mean() : AbaDianaCard(1, CardType.Attack,
         CardPlay play)
     {
         await DamageEnemy(play, choiceContext);
-
+        await CommonActions.Apply<DisturbPower>(choiceContext, play.Target, this, DynamicVars["DV"].BaseValue);
+        await play.Target.GetPower<DisturbPower>().DamageFunction();
     }
 
     protected override void OnUpgrade()
     {
-        UpgradeDamageValue(3);
+        UpgradeDefaultValue(2);
     }
 }

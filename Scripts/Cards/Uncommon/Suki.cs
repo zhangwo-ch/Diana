@@ -1,31 +1,31 @@
-﻿using Diana.Scripts.Powers.DrawPower;
-using MegaCrit.Sts2.Core.Commands;
+﻿using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace Diana.Scripts.Cards.ArtCards.Uncommon;
+namespace Diana.Scripts.Cards.Uncommon;
 
-public class Over() : AbaDianaCard(1, CardType.Skill,
+public class Suki() : AbaDianaCard(0, CardType.Skill,
     CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new ("DV",4)
+        new BlockVar(3, ValueProp.Move),
+        new ("DV",2)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardsToCombat(Insp.Create(Owner, DynamicVars["DV"].IntValue, CombatState), PileType.Draw, Owner, CardPilePosition.Random));
-        await ApplySelf<ExhaustDrawInspPower>(choiceContext,1);
+        await GainBlock(play);
+        await ApplySelf<SugarPower>(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
+        UpgradeBlockValue(3);
         UpgradeDefaultValue(1);
     }
 }

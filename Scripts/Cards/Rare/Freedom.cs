@@ -1,4 +1,5 @@
-﻿using MegaCrit.Sts2.Core.Entities.Cards;
+﻿using Diana.Scripts.KeyWords;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -6,16 +7,17 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Diana.Scripts.Cards.Rare;
 
-public class Freedom() : AbaDianaShowCard(3, CardType.Skill,
+public class Freedom() : AbaDianaShowCard(1, CardType.Skill,
     CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CardsVar(5),
-        new EnergyVar(3),
-        new BlockVar(30,ValueProp.Move)
+        new CardsVar(3),
+        new EnergyVar(1),
+        new BlockVar(25,ValueProp.Move)
     ];
-
+    public override IEnumerable<CardKeyword> CanonicalKeywords=>
+        [MyKeywords.Show,CardKeyword.Exhaust];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
@@ -25,7 +27,6 @@ public class Freedom() : AbaDianaShowCard(3, CardType.Skill,
        if (true)
        {
            await GainBlock(play);
-           await ApplySelf<BlurPower>(choiceContext, 1);
        }
     }
 

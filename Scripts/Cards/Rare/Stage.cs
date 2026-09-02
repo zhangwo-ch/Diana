@@ -1,5 +1,6 @@
 ﻿using Diana.Scripts.KeyWords;
 using Diana.Scripts.Powers;
+using Diana.Scripts.Powers.CardPower;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;

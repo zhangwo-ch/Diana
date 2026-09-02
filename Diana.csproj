@@ -10,8 +10,9 @@
         <Sts2Dir>D:\Steam\steamapps\common\Slay the Spire 2</Sts2Dir>
         <Sts2Path>D:\Steam\steamapps\common\Slay the Spire 2</Sts2Path>
         <Sts2DataDir>$(Sts2Dir)\data_sts2_windows_x86_64</Sts2DataDir>
+        <RitsuLibDeployDir>$(Sts2Dir)/mods/STS2-RitsuLib/</RitsuLibDeployDir>
     </PropertyGroup>
-
+    
     <!-- 新增 -->
     <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
         <Optimize>false</Optimize>
@@ -21,7 +22,7 @@
         <Optimize>true</Optimize>
         <DebugType>none</DebugType>
         <PathMap>$(AppOutputBase)=.\</PathMap>
-    </PropertyGroup>
+    </PropertyGroup>    
     
     <ItemGroup>
         <Reference Include="0Harmony">
@@ -36,6 +37,7 @@
 <!--            <HintPath>$(Sts2Dir)\mods\BaseLib.dll</HintPath>-->
 <!--            <Private>false</Private>-->
 <!--        </Reference>-->
+        <PackageReference Include="STS2.RitsuLib" Version="*" />
         <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.0" />
         <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="*"/>
 <!--        <PackageReference Include="FuYnAloft.Sts2.MinionLib" Version="0.3.4" />-->

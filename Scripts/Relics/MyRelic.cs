@@ -29,6 +29,8 @@ public class MyRelic : DianaRelic
         MyRelic relic = this;
         if (player != relic.Owner || player.Creature.CombatState.RoundNumber > 1)
             return;
-        this.Flash();
+        await PowerCmd.Apply<SugarPower>(choiceContext, Owner.Creature, 5,Owner.Creature,null);
+        Flash();
     }
+    public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<MyRelic2>(); // 实现方法。自己更改类型
 }

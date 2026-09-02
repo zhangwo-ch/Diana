@@ -16,22 +16,20 @@ public class Tower() : AbaDianaCard(1, CardType.Skill,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CardsVar(3)
+        new ("DV",1)
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
-        HoverTipFactory.FromPower<KiraPower>(),
     ];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.Draw(this,choiceContext);
-        await CommonActions.ApplySelf<DrawCardsNextTurnPower>(choiceContext,this, CountOfKira());
+        await ReCall(choiceContext,(int)DynamicVars["DV"].BaseValue);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Cards.UpgradeValueBy(1);
+        UpgradeDefaultValue(1);
     }
 }

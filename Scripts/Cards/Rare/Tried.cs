@@ -7,13 +7,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Diana.Scripts.Cards.Rare;
 
-public class Tried() : AbaDianaCard(1, CardType.Skill,
+public class Tried() : AbaDianaCard(0, CardType.Skill,
     CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CardsVar(5),
-        new ("DV",5)
+        new CardsVar(4),
+        new ("DV",1)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords=>
         [CardKeyword.Exhaust];
@@ -23,11 +23,10 @@ public class Tried() : AbaDianaCard(1, CardType.Skill,
     {
         await Draw(choiceContext);
         await ApplySelf<TriedPower>(choiceContext);
-        await ApplySelf<RetainHandPower>(choiceContext,1);
     }
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        UpgradeCardsValue(1);
     }
 }

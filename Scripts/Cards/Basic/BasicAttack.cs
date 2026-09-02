@@ -1,5 +1,6 @@
 ﻿using BaseLib.Utils;
 using Diana.Scripts.Character;
+using Diana.Scripts.Powers;
 using Diana.Scripts.Powers.DancePower;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -19,6 +20,7 @@ public class BasicAttack() : AbaDianaCard(1, CardType.Attack,
     {
         await CommonActions.CardAttack(this,play).Execute(choiceContext);
         await ApplySelf<StartPower>(choiceContext, 1);
+        await ApplySelf<SugarPower>(choiceContext, 10);
     }
 
     protected override void OnUpgrade()

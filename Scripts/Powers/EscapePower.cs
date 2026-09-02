@@ -1,4 +1,5 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+﻿using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -24,20 +25,33 @@ public class EscapePower:DianaPower
         Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {
-        // Only boost powered card attacks from the owner
-        bool isPoweredAttack = props.HasFlag(ValueProp.Move) && !props.HasFlag(ValueProp.Unpowered);
-        if (dealer == Owner && isPoweredAttack)
+        if (dealer == Owner && props.IsPoweredAttack())
         {
-            // Each stack red 5% damage
-            return Amount>=20?0: 1m - (Amount * 0.05m);
+            if (Owner.GetPowerAmount<ConfidencePower>()>=10)
+            {
+                return 1m;
+            }
+            return 0.5m;
         }
-
         return 1m;
     }
 
-    public override Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    // public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier,
+    //     CardModel? cardSource)
+    // {
+    //     if (power is ConfidencePower)
+    //     {
+    //         await PowerCmd.Remove<EscapePower>(Owner);
+    //     }
+    // }
+    public override async Task AfterSideTurnEnd(
+        PlayerChoiceContext choiceContext,
+        CombatSide side,
+        IEnumerable<Creature> participants)
     {
-        PowerCmd.Decrement((PowerModel) this);
-        return base.AfterCardPlayed(context, cardPlay);
+        if (side != CombatSide.Enemy)
+            return;
+        await PowerCmd.Decrement((PowerModel) this);
     }
+
 }

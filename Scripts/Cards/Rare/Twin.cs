@@ -1,6 +1,7 @@
 ﻿using BaseLib.Utils;
 using Diana.Scripts.KeyWords;
 using Diana.Scripts.Powers;
+using Diana.Scripts.Powers.CardPower;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -13,35 +14,27 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace Diana.Scripts.Cards.Rare;
 
 
-public class Twin() : AbaDianaCard(1, CardType.Skill,
-    CardRarity.Rare, TargetType.AllEnemies)
+public class Twin() : AbaDianaCard(2, CardType.Power,
+    CardRarity.Rare, TargetType.Self)
 {
-    public override bool Kira => true;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new("DV", 2),
-        new("Kira", 2)
+        new("DV", 1),
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [CardKeyword.Exhaust];
+        [];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
-        HoverTipFactory.FromPower<EscapePower>(),
     ];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await GainKira();
-        Twin cardSource = this;
-        foreach (Creature hittableEnemy in (IEnumerable<Creature>)CombatState.HittableEnemies)
-        {
-            await CommonActions.Apply<LovedPower>(choiceContext,hittableEnemy, this,-DynamicVars["DV"].BaseValue);
-        }
+        await ApplySelf<TwinPower>(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
-        UpgradeDefaultValue(1);
+        EnergyCost.UpgradeBy(-1);
     }
 }

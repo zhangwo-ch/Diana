@@ -17,9 +17,10 @@ public class Out() : AbaDianaCard(2, CardType.Attack,
     //TODO Warning  缺失！！
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CalculationBaseVar(18),
-        new ExtraDamageVar(6M),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
+        new CalculationBaseVar(16),
+        new ExtraDamageVar(4M),
+        new CalculatedDamageVar(ValueProp.Move)
+            .WithMultiplier(
             (Func<CardModel, Creature, Decimal>) (
                 (_, target) => target != null ? target.GetPowerAmount<LovedPower>() : 0))
 
@@ -32,15 +33,16 @@ public class Out() : AbaDianaCard(2, CardType.Attack,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        ArgumentNullException.ThrowIfNull((object) play.Target, "cardPlay.Target");
+        await DamageEnemy(play, choiceContext);
+        // ArgumentNullException.ThrowIfNull((object) play.Target, "cardPlay.Target");
         // TODO 动态伤害
         // await DamageCmd.Attack(DynamicVars.CalculatedDamage).FromCard((CardModel) this).Targeting(play.Target).WithHitFx("vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
-        await PowerCmd.Remove<LovedPower>(play.Target);
+        // await PowerCmd.Remove<LovedPower>(play.Target);
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.ExtraDamage.UpgradeValueBy(4M);
+        this.DynamicVars.ExtraDamage.UpgradeValueBy(2M);
         // UpgradeDamageValue(4);
     }
 }

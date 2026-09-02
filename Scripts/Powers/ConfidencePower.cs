@@ -15,10 +15,10 @@ public class ConfidencePower : DianaPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override int DisplayAmount => DynamicVars["ConfidenceAmount"].IntValue * 10;
+    public override int DisplayAmount => Amount/5 * 50;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars=>
-      [new ("ConfidenceAmount",1)];
+    // protected override IEnumerable<DynamicVar> CanonicalVars=>
+    //   [new ("ConfidenceAmount",1)];
     public override decimal ModifyDamageMultiplicative(
         Creature? target,
         decimal amount,
@@ -27,10 +27,9 @@ public class ConfidencePower : DianaPower
         CardModel? cardSource, CardPlay? cardPlay)
     {
         // Only boost powered card attacks from the owner
-        bool isPoweredAttack = props.HasFlag(ValueProp.Move) && !props.HasFlag(ValueProp.Unpowered);
-        if (dealer == Owner && isPoweredAttack)
+        if (dealer == Owner && props.IsPoweredAttack())
         {
-            return 1m + Amount * 0.1m;
+            return 1m + Amount/5 * 0.5m;
         }
         return 1m;
     }
@@ -38,6 +37,11 @@ public class ConfidencePower : DianaPower
     {
         if (side != Owner.Side)
             return;
-        await PowerCmd.Remove(this);
+        int stack = Amount / 5;
+        if (stack>=0)
+        {
+            await PowerCmd.ModifyAmount(choiceContext, this, -stack, Owner,null);
+        }
+        // await PowerCmd.Remove(this);
     }
 }

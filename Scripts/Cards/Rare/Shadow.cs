@@ -14,7 +14,7 @@ public class Shadow() : AbaDianaCard(5, CardType.Power,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new("DV", 10),
+        new("DV", 8),
         new EnergyVar(1)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 

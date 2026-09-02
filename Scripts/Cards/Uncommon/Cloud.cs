@@ -11,24 +11,28 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Diana.Scripts.Cards.Uncommon;
 
 
-public class Cloud() : AbaDianaCard(2, CardType.Skill,
+public class Cloud() : AbaDianaCheerCard(1, CardType.Power,
     CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new BlockVar(10,ValueProp.Move),
+        new ("DV",3),
+        new ("Cheer",6),
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        Decimal amount =  await GainBlock(play);
-        await CommonActions.ApplySelf<BlockNextTurnPower>(choiceContext,this, amount);
+        await ApplySelf<PlatingPower>(choiceContext);
+        if (await TryUseSugar(choiceContext))
+        {
+            await ApplySelf<PlatingPower>(choiceContext);
+        }
     }
 
     protected override void OnUpgrade()
     {
-        UpgradeBlockValue(2);
+        UpgradeDefaultValue(1);
     }
 }

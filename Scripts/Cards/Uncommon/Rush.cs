@@ -1,4 +1,5 @@
 ﻿using BaseLib.Utils;
+using Diana.Scripts.Powers.DancePower;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -12,7 +13,7 @@ public class Rush() : AbaDianaCard(2, CardType.Attack,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(14, ValueProp.Move),
-        new CardsVar(2)
+        new ("DV",1)
     ];
 
     protected override async Task OnPlay(
@@ -20,7 +21,7 @@ public class Rush() : AbaDianaCard(2, CardType.Attack,
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play.Target).Execute(choiceContext);
-        await Draw(choiceContext);
+        await ApplySelf<StartPower>(choiceContext);
     }
 
     protected override void OnUpgrade()

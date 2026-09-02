@@ -25,7 +25,7 @@ public class Smile() : AbaDianaCheerCard(1, CardType.Skill,
         await Draw(choiceContext);
         if (await TryUseSugar(choiceContext))
         {
-            await ApplySelf<ConfidencePower>(choiceContext, DynamicVars["DV"].BaseValue);
+            await ApplySelf<ConfidencePower>(choiceContext);
         }
     }
 

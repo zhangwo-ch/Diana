@@ -20,7 +20,7 @@ public class Pong() : AbaDianaCard(2, CardType.Attack,
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
     [
-        
+        HoverTipFactory.FromPower<DisturbPower>(),
     ];
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

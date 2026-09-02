@@ -28,7 +28,7 @@ public class Monica() : AbaDianaShowCard(2, CardType.Attack,
     {
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard((CardModel)this, play)
             .TargetingAllOpponents(CombatState).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
-        if (true)
+        if (await TryEnd())
         {
             await PowerCmd.Apply<WeakPower>(choiceContext, (IEnumerable<Creature>) CombatState?.HittableEnemies, DynamicVars.Weak.BaseValue, Owner.Creature, (CardModel) this);
         }

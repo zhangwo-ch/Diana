@@ -2,13 +2,14 @@
   "DIANA-TEST_POWER.title": "TestPower",
   "DIANA-TEST_POWER.smartDescription": "1231",
   "DIANA-TEST_POWER.description": "123111",
+  
   "DIANA-ESCAPE_POWER.title": "退却",
-  "DIANA-ESCAPE_POWER.smartDescription": "造成的攻击伤害每层减少5%",
-  "DIANA-ESCAPE_POWER.description": "造成的攻击伤害每层减少5%",
+  "DIANA-ESCAPE_POWER.smartDescription": "造成的攻击伤害减少50%，持续{Amount}回合，每回合结束降低一层。\n当获得自信时，移除自身。",
+  "DIANA-ESCAPE_POWER.description": "造成的攻击伤害减少50%，每回合结束降低一层。\n当至少有10层自信时，不降低伤害。",
   
   "DIANA-LOVED_POWER.title": "着迷",
-  "DIANA-LOVED_POWER.smartDescription": "造成的攻击伤害减少20%，每回合下降一层。如果层数大于5改为减少40%，但是层数会降低一半",
-  "DIANA-LOVED_POWER.description" : "造成的攻击伤害减少20%，每回合下降一层。如果层数大于5改为减少40%，但是层数会降低一半",
+  "DIANA-LOVED_POWER.smartDescription": "层数大于5时减少40%造成的攻击伤害，然后回合结束时着迷层数减少5。当前{Amount}层。",
+  "DIANA-LOVED_POWER.description" : "层数大于5时减少40%造成的攻击伤害，然后回合结束时着迷层数减少5。",
   
   "DIANA-KIRA_POWER.title": "闪耀",
   "DIANA-KIRA_POWER.smartDescription": "每8层触发额外效果，抽牌加费，自信，给予所有敌人5层着迷，获得额外回合",
@@ -19,11 +20,11 @@
   "DIANA-BIU_POWER.smartDescription": "",
   
   "DIANA-STAGE_POWER.title": "然的舞台",
-  "DIANA-STAGE_POWER.description": "每打出一张牌获得{Amount}层闪耀",
-  "DIANA-STAGE_POWER.smartDescription": "每打出一张牌获得1层闪耀",
+  "DIANA-STAGE_POWER.description": "每打出一张牌获得{Amount}层自信",
+  "DIANA-STAGE_POWER.smartDescription": "每打出一张牌获得1层自信",
   
-  "DIANA-CONFIDENCE_POWER.description": "造成的攻击伤害每层提高10%",
-  "DIANA-CONFIDENCE_POWER.smartDescription": "造成的攻击伤害提高{Amount}0%",
+  "DIANA-CONFIDENCE_POWER.description": "8/6层自信，本回合伤害提高100%，回合结束减半。造成的攻击伤害每层提高1点。回合结束层数减半。",
+  "DIANA-CONFIDENCE_POWER.smartDescription": "造成的攻击伤害提高{Amount}点。回合结束层数减半。",
   "DIANA-CONFIDENCE_POWER.title": "自信",
   
   "DIANA-MUA_POWER.description": "一回合内着迷层数不会下降",
@@ -46,8 +47,8 @@
   "DIANA-WALTZ_POWER.smartDescription": "触发心连心获得{Amount}点格挡",
   "DIANA-WALTZ_POWER.title": "爱的华尔兹",
   
-  "DIANA-DISTURB_POWER.description": "每回合结束失去等量生命",
-  "DIANA-DISTURB_POWER.smartDescription": "每回合结束失去{Amount}生命",
+  "DIANA-DISTURB_POWER.description": "每回合结束失去等量生命，每回合减半除非本回合着迷层数不低于5",
+  "DIANA-DISTURB_POWER.smartDescription": "每回合结束失去{Amount}生命，每回合减半除非本回合着迷层数不低于5",
   "DIANA-DISTURB_POWER.title": "心乱",
   
   "DIANA-INFATUATE_POWER.description": "",
@@ -122,11 +123,47 @@
   "DIANA-START_POWER.smartDescription": "",
   "DIANA-START_POWER.title": "开幕",
 
-  "DIANA-ENCORE_POWER.description": "",
-  "DIANA-ENCORE_POWER.smartDescription": "",
+  "DIANA-ENCORE_POWER.description": "每回合开始获得1层开幕，打出演出牌不再会结束回合。",
+  "DIANA-ENCORE_POWER.smartDescription": "每回合开始获得{Amount}层开幕，打出演出牌不再会结束回合。",
   "DIANA-ENCORE_POWER.title": "安可",
 
   "DIANA-SUGAR_POWER.description": "",
   "DIANA-SUGAR_POWER.smartDescription": "",
-  "DIANA-SUGAR_POWER.title": "嘉心糖"
+  "DIANA-SUGAR_POWER.title": "嘉心糖",
+
+  "DIANA-RAIN_POWER.description": "",
+  "DIANA-RAIN_POWER.smartDescription": "",
+  "DIANA-RAIN_POWER.title": "小雨",
+
+  "DIANA-MAGNETIC_POWER.description": "",
+  "DIANA-MAGNETIC_POWER.smartDescription": "",
+  "DIANA-MAGNETIC_POWER.title": "萌神驾到",
+
+  "DIANA-SMALL_SPACE_POWER.description": "回合开始时获得{Amount}个嘉心糖",
+  "DIANA-SMALL_SPACE_POWER.smartDescription": "",
+  "DIANA-SMALL_SPACE_POWER.title": "小天地",
+
+  "DIANA-ANGEL_POWER.description": "每打出一张牌，获得{Amount}个嘉心糖",
+  "DIANA-ANGEL_POWER.smartDescription": "",
+  "DIANA-ANGEL_POWER.title": "天使小然",
+
+  "DIANA-DEMON_POWER.description": "每打出一张牌，消耗1个嘉心糖。\n造成的攻击伤害提高{Amount}%。",
+  "DIANA-DEMON_POWER.smartDescription": "",
+  "DIANA-DEMON_POWER.title": "恶魔小然",
+
+  "DIANA-BIRTHDAY_POWER.description": "在你的回合开始，获得2点能量并额外多抽2张牌",
+  "DIANA-BIRTHDAY_POWER.smartDescription": "在你的回合开始，获得{Amount}点能量并额外多抽{Amount}张牌",
+  "DIANA-BIRTHDAY_POWER.title": "BirthdayPower",
+
+  "DIANA-ESSAY_POWER.description": "在你的回合开始，获得",
+  "DIANA-ESSAY_POWER.smartDescription": "在下{Amount}个你的回合开始，获得{Sugar}个",
+  "DIANA-ESSAY_POWER.title": "小作文回",
+
+  "DIANA-OVER_POWER.description": "下回合开始时，失去1点能量",
+  "DIANA-OVER_POWER.smartDescription": "下回合开始时，失去{Amount}点能量",
+  "DIANA-OVER_POWER.title": "然脑过载",
+
+  "DIANA-TWIN_POWER.description": "",
+  "DIANA-TWIN_POWER.smartDescription": "",
+  "DIANA-TWIN_POWER.title": "TwinPower"
 }

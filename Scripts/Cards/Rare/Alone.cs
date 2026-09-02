@@ -6,15 +6,14 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Diana.Scripts.Cards.Rare;
 
-
 public class Alone() : AbaDianaCard(0, CardType.Skill,
     CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CardsVar(4),
-        new EnergyVar(2),
-        new ("DV",10)
+        new CardsVar(3),
+        new EnergyVar(1),
+        new ("DV",2)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
         [CardKeyword.Exhaust];
@@ -33,6 +32,6 @@ public class Alone() : AbaDianaCard(0, CardType.Skill,
 
     protected override void OnUpgrade()
     {
-        UpgradeDefaultValue(-5);
+        UpgradeEnergyValue(1);
     }
 }

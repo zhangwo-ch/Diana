@@ -6,19 +6,23 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Diana.Scripts.Cards.Uncommon;
 
-public class Lunch() : AbaDianaFoodCard(CardRarity.Uncommon)
+public class Lunch() : AbaDianaFoodCard(0,CardType.Skill
+    ,CardRarity.Uncommon,TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new ("LEFT", 3)
+        new CardsVar(2),
+        new ("LEFT", 2)
     ];
-
-    public override async Task SpeccialAction(PlayerChoiceContext choiceContext)
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay play)
     {
-        await CardPileCmd.Draw(choiceContext, 1, Owner);
+        await Draw(choiceContext);
+        await AfterPlay(choiceContext);
     }
     protected override void OnUpgrade()
     {
-        DynamicVars["LEFT"].UpgradeValueBy(4);
+        UpgradeCardsValue(1);
     }
 }

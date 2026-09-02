@@ -16,7 +16,7 @@ public class Enough() : AbaDianaCard(0, CardType.Skill,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new ("DV", 2)
+        new ("DV", 3)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => 
         [CardKeyword.Exhaust];
@@ -33,6 +33,6 @@ public class Enough() : AbaDianaCard(0, CardType.Skill,
 
     protected override void OnUpgrade()
     {
-        UpgradeDefaultValue(1);
+        UpgradeDefaultValue(2);
     }
 }

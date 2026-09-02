@@ -37,5 +37,15 @@ public class MyKeywords
     [KeywordProperties(AutoKeywordPosition.Before)]
     public static CardKeyword Summon;
     
+    [CustomEnum("Memory")]
+    [KeywordProperties(AutoKeywordPosition.After)]
+    public static CardKeyword Memory;
     
+    [CustomEnum("Show")]
+    [KeywordProperties(AutoKeywordPosition.Before)]
+    public static CardKeyword Show;
+    
+    [CustomEnum("Cheer")]
+    [KeywordProperties(AutoKeywordPosition.None)]
+    public static CardKeyword Cheer;
 }

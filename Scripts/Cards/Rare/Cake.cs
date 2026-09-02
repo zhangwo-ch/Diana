@@ -5,20 +5,23 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Diana.Scripts.Cards.Rare;
 
-public class Cake() : AbaDianaFoodCard(CardRarity.Rare)
+public class Cake() : AbaDianaFoodCard(1,CardType.Skill
+    ,CardRarity.Rare,TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new EnergyVar(1),
+        new EnergyVar(2),
         new ("LEFT", 2)
     ];
-
-    public override async Task SpeccialAction(PlayerChoiceContext choiceContext)
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay play)
     {
         await GainEnergy();
+        await AfterPlay(choiceContext);
     }
     protected override void OnUpgrade()
     {
-        DynamicVars["LEFT"].UpgradeValueBy(2);
+        UpgradeEnergyValue(1);
     }
 }

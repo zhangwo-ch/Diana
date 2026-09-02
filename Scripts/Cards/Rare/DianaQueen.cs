@@ -24,7 +24,7 @@ public class DianaQueen() : AbaDianaCheerCard(1, CardType.Skill,
         await GainBlock(play);
         if (await TryUseSugar(choiceContext))
         {
-            
+            // TODO
             // Decimal num = await CreatureCmd.GainBlock(Owner.Creature, (Decimal) Owner.Creature.Block, ValueProp.Unpowered | ValueProp.Move, play); 
         }
     }

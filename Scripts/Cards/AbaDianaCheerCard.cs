@@ -1,4 +1,5 @@
-﻿using Diana.Scripts.Powers;
+﻿using Diana.Scripts.KeyWords;
+using Diana.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -16,9 +17,7 @@ public abstract class AbaDianaCheerCard(
     : AbaDianaCard(baseCost, type, rarity, target, showInCardLibrary, autoAdd)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords=>
-        [];
-    protected override HashSet<CardTag> CanonicalTags => [];
-
+        [MyKeywords.Cheer];
     public async Task<bool> TryUseSugar(PlayerChoiceContext choiceContext)
     {
         PowerModel power = Owner.Creature.GetPower<SugarPower>();

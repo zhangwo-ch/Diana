@@ -1,16 +1,19 @@
-﻿using MegaCrit.Sts2.Core.Entities.Cards;
+﻿using BaseLib.Utils;
+using Diana.Scripts.Powers;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace Diana.Scripts.Cards.ArtCards.Rare;
+namespace Diana.Scripts.Cards.Common;
 
-public class Weapon() : AbaDianaCard(1, CardType.Attack,
-    CardRarity.Rare, TargetType.AnyEnemy)
+public class Focus() : AbaDianaCard(1, CardType.Attack,
+    CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(10, ValueProp.Move)
+        new DamageVar(9,ValueProp.Move),
+        new("DV",3)
     ];
 
     protected override async Task OnPlay(
@@ -18,14 +21,12 @@ public class Weapon() : AbaDianaCard(1, CardType.Attack,
         CardPlay play)
     {
         await DamageEnemy(play, choiceContext);
-        if (true)
-        {
-            await DamageEnemy(play, choiceContext);
-        }
+        await ApplySelf<SugarPower>(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
         UpgradeDamageValue(3);
+        UpgradeDefaultValue(2);
     }
 }

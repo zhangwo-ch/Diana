@@ -9,20 +9,14 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Diana.Scripts.Cards.Common;
 
 
-public class Pull1() : AbaDianaCard(1, CardType.Skill,
+public class Pull1() : AbaDianaHeartCard(1, CardType.Skill,
     CardRarity.Common, TargetType.Self)
 {
-    public override bool Kira => true;
     public override string SpecialName => "PULL";
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new BlockVar(8, ValueProp.Move)
-    ];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => 
-        [MyKeywords.Heart];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips=> 
-    [
+        new BlockVar(8, ValueProp.Move),
     ];
 
     protected override async Task OnPlay(
@@ -30,17 +24,14 @@ public class Pull1() : AbaDianaCard(1, CardType.Skill,
         CardPlay play)
     {
         await GainBlock(play);
-        await HeartToHeart(SpecialName);
+        await HeartToHeart(choiceContext,play);
     }
 
-    public async Task HeartToHeartAction(PlayerChoiceContext choiceContext,
+    public override async Task HeartFunction(PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.CardBlock(this,
-            new BlockVar(DynamicVars.Block.BaseValue / 2, ValueProp.Move), play);
+        await GainBlock(play);
     }
-
-
     protected override void OnUpgrade()
     {
         UpgradeBlockValue(2);

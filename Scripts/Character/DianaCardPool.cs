@@ -14,9 +14,9 @@ public class DianaCardPool: CustomCardPoolModel
     // public override float H => 0.95f;
     // public override float S => 0.34f;
     // public override float V => 0.91f;
-    public override float H => 330/360f;
-    public override float S => 0.59f;
-    public override float V => 1f;
+    public override float H => 0.965f;
+    public override float S => 0.45f;
+    public override float V => 2.0f;
     public override Color DeckEntryCardColor => new(241/255f, 147/255f, 175/255f);
     public override Color EnergyOutlineColor => new(241/255f, 147/255f, 175/255f);
 

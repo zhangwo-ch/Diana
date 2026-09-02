@@ -22,7 +22,7 @@ public class Bird() : AbaDianaShowCard(2, CardType.Skill,
         CardPlay play)
     {
         Decimal amount =  await GainBlock(play);
-        if (Owner.Creature.GetPowerAmount<KiraPower>()>=3)
+        if (await TryEnd())
         {
             await CommonActions.ApplySelf<BlockNextTurnPower>(choiceContext,this,amount);
         }

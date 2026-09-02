@@ -47,7 +47,13 @@ public class DisturbPower : DianaPower
         DisturbPower power = this;
         if (side != power.Owner.Side)
             return;
-        await CreatureCmd.GainBlock(Applier, (Decimal) Amount, ValueProp.Unpowered, (CardPlay) null);
+        await DamageFunction();
+    }
+
+    public async Task DamageFunction()
+    {
+        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Owner, Amount, ValueProp.Unblockable | ValueProp.Unpowered, Applier);
         await PowerCmd.ModifyAmount(new ThrowingPlayerChoiceContext(), this, -(Amount + 1) / 2, null,null);
+
     }
 }

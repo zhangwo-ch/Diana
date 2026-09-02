@@ -1,6 +1,10 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+﻿using BaseLib.Extensions;
+using Diana.Scripts.KeyWords;
+using Diana.Scripts.Powers.DancePower;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
 
 namespace Diana.Scripts.Cards;
 
@@ -14,8 +18,15 @@ public abstract class AbaDianaShowCard(
     : AbaDianaCard(baseCost, type, rarity, target, showInCardLibrary, autoAdd)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords=>
-        [];
-    protected override HashSet<CardTag> CanonicalTags => [];
-
-
+        [MyKeywords.Show];
+    public async Task<bool> TryEnd()
+    {
+        return Owner.Creature.HasPower<EndPower>();
+        // PowerModel power = Owner.Creature.GetPower<EndPower>();
+        // if (power is null)
+        // {
+        //     return false;
+        // }
+        // return true;
+    }
 }
